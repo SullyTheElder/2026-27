@@ -415,6 +415,85 @@ const PDFLIB=(function(){
 })();
 
 const KEY='u4l12-pitchyourgame-v1';
+/* ================= Idea library: example games that meet the project criteria AND fit Canva Code ================= */
+const IDEAS=[
+ {id:'vault',lvl:'Starter',eng:'search',en:'Vault Cracker',es:'Rompe la bóveda',
+  pitch:['Crack a secret vault number from 1 to 100 using higher and lower clues.','Descifra un número secreto de la bóveda del 1 al 100 con pistas de mayor y menor.'],
+  pieces:'a secret number, a guess box, a guess counter, a higher/lower message',
+  steps:'1. The computer picks a secret number from 1 to 100.\n2. The player types a guess.\n3. If the guess is higher than the secret number, say lower.\n4. Otherwise, if it is lower, say higher.\n5. Count the guess and repeat until the number is found.\n6. Show how many guesses it took.',
+  win:'Find the number in 7 guesses or fewer.',
+  algo:['Steps 3 to 5 are the algorithm: each clue cuts the possibilities in half, so guessing the middle finds it fast.','Los pasos 3 a 5 son el algoritmo: cada pista reduce las posibilidades a la mitad, así que adivinar el punto medio lo encuentra rápido.'],
+  edge:['Guess 1 and 100','Guess the same number twice','Type something that is not a number or is outside 1 to 100','Guess the secret number on the very first try'],
+  edgeEs:['Adivinar 1 y 100','Adivinar el mismo número dos veces','Escribir algo que no es un número o que está fuera de 1 a 100','Adivinar el número secreto en el primer intento'],
+  twist:['Add a hint button that suggests the middle number','Add a timer','Change the theme to a spy mission'],twistEs:['Agregar un botón de pista que sugiera el número del medio','Agregar un temporizador','Cambiar el tema a una misión de espías']},
+ {id:'crates',lvl:'Medium',eng:'sort',en:'Crate Sorter',es:'Ordena las cajas',
+  pitch:['Put 6 crates in order from lightest to heaviest by swapping neighbors.','Ordena 6 cajas de la más ligera a la más pesada intercambiando vecinas.'],
+  pieces:'6 crates with weights, swap buttons, a move counter, a goal move limit',
+  steps:'1. Show 6 crates in a random order, each with a weight.\n2. The player picks two crates that are next to each other.\n3. If the left crate is heavier than the right crate, the swap is allowed and the move counter goes up.\n4. Otherwise, show a message that the swap is not needed.\n5. Repeat until all crates are in order from lightest to heaviest.',
+  win:'Put all 6 crates in order in 15 moves or fewer.',
+  algo:['Steps 2 to 5 are the algorithm: compare two neighbors, swap if they are out of order, and repeat until sorted (a bubble sort).','Los pasos 2 a 5 son el algoritmo: comparar dos vecinas, intercambiarlas si están desordenadas y repetir hasta ordenar (ordenamiento de burbuja).'],
+  edge:['Crates that start already in order','Crates that start in exactly reverse order','Two crates with the same weight','The very last swap that finishes the sort'],
+  edgeEs:['Cajas que empiezan ya en orden','Cajas que empiezan en orden exactamente inverso','Dos cajas con el mismo peso','El último intercambio que termina el orden'],
+  twist:['Make it a time-trial with a countdown','Sort by color and size instead of weight','Add a star rating for fewer moves'],twistEs:['Hacerlo una contrarreloj con cuenta regresiva','Ordenar por color y tamaño en vez de peso','Agregar una calificación de estrellas por menos movimientos']},
+ {id:'quest',lvl:'Medium',eng:'rank',en:'Quest Order',es:'Orden de la misión',
+  pitch:['Three heroes race into battle, and a scoring rule decides who goes first.','Tres héroes corren a la batalla y una regla de puntos decide quién va primero.'],
+  pieces:'3 hero cards with speed, power, and luck, a score display, a round counter',
+  steps:'1. Deal 3 hero cards, each with speed, power, and luck from 1 to 9.\n2. Score each hero: speed times 3, plus power times 2, plus luck.\n3. The hero with the highest score goes first and earns a point.\n4. If two heroes tie, the hero listed first goes first.\n5. Repeat for each round until a hero has 5 points.',
+  win:'The first hero to 5 points wins the quest.',
+  algo:['Steps 2 and 3 are the algorithm: a weighted scoring rule ranks the heroes, like the feed weights in Build a Feed.','Los pasos 2 y 3 son el algoritmo: una regla de puntos con pesos ordena a los héroes, como los pesos del feed en Arma un feed.'],
+  edge:['Two heroes tie on score','All three heroes have the same stats','A hero with a very high stat but very low others','The round where someone reaches 5 points'],
+  edgeEs:['Dos héroes empatan en puntaje','Los tres héroes tienen las mismas estadísticas','Un héroe con una estadística muy alta y las demás muy bajas','La ronda en que alguien llega a 5 puntos'],
+  twist:['Let the player change the weights before each round','Add a villain with its own rule','Use your own characters and story'],twistEs:['Dejar que el jugador cambie los pesos antes de cada ronda','Agregar un villano con su propia regla','Usar tus propios personajes e historia']},
+ {id:'doors',lvl:'Medium',eng:'decide',en:'Door Maze',es:'Laberinto de puertas',
+  pitch:['Pick up clues and follow if-then rules to find the exit in 5 rooms.','Recoge pistas y sigue reglas si-entonces para encontrar la salida en 5 cuartos.'],
+  pieces:'5 rooms, a key that is gold or silver, red and blue doors, a step counter',
+  steps:'1. Start in room 1 with a random key, gold or silver.\n2. The room shows a red door and a blue door.\n3. If the key is gold, the red door is the safe one. Otherwise, the blue door is the safe one.\n4. If the player picks the safe door, move to the next room and count a step. Otherwise, go back one room.\n5. Repeat until the player reaches the exit in room 5.',
+  win:'Reach the exit in room 5 in 12 steps or fewer.',
+  algo:['Step 3 is the algorithm: an if-then-otherwise decision, repeated in every room, like a flowchart.','El paso 3 es el algoritmo: una decisión si-entonces-si no, repetida en cada cuarto, como un diagrama de flujo.'],
+  edge:['The first room and the last room','Picking the wrong door in room 1 (going back with nowhere to go)','Both key types','Exactly 12 steps'],
+  edgeEs:['El primer cuarto y el último','Elegir la puerta equivocada en el cuarto 1 (regresar sin adonde ir)','Los dos tipos de llave','Exactamente 12 pasos'],
+  twist:['Add a third key and a third door color','Make each room a different place in your own story','Add a trap room with a different rule'],twistEs:['Agregar una tercera llave y un tercer color de puerta','Hacer que cada cuarto sea un lugar distinto de tu propia historia','Agregar un cuarto trampa con otra regla']},
+ {id:'weather',lvl:'Stretch',eng:'predict',en:'Weather Guessers',es:'Adivinos del clima',
+  pitch:['Predict tomorrow\'s temperature and compete against a simple model.','Predice la temperatura de mañana y compite contra un modelo sencillo.'],
+  pieces:'7 days of temperatures, a guess box, a model prediction, a score counter',
+  steps:'1. Show the temperatures for the last 7 days.\n2. The model predicts tomorrow by averaging the last 3 days.\n3. The player types their own prediction.\n4. Reveal the real temperature.\n5. If the player is closer than the model, the player earns a point. Otherwise, the model earns a point.\n6. Repeat with a new day until someone has 5 points.',
+  win:'Beat the model by reaching 5 points first.',
+  algo:['Step 2 is the algorithm: a simple model that uses data to predict, like the line in Predict First.','El paso 2 es el algoritmo: un modelo sencillo que usa datos para predecir, como la línea de Predice primero.'],
+  edge:['A big jump in temperature between days','All 7 days with the same temperature','A tie between the player and the model','A guess that is far outside the normal range'],
+  edgeEs:['Un salto grande de temperatura entre días','Los 7 días con la misma temperatura','Un empate entre el jugador y el modelo','Una predicción muy fuera del rango normal'],
+  twist:['Let the player choose how many days the model averages','Use a different data theme, like game scores or bus times','Show the average miss for both players at the end'],twistEs:['Dejar que el jugador elija cuántos días promedia el modelo','Usar otro tema de datos, como puntajes de juegos o horarios del autobús','Mostrar el error promedio de ambos al final']},
+ {id:'cafe',lvl:'Medium',eng:'rank',en:'Cafeteria Rush',es:'Hora pico en la cafetería',
+  pitch:['Serve customers in the best order using a priority score before time runs out.','Atiende a los clientes en el mejor orden usando un puntaje de prioridad antes de que se acabe el tiempo.'],
+  pieces:'5 customers with wait time and order size, a priority score, a countdown timer, a happiness meter',
+  steps:'1. Show 5 customers, each with how long they have waited and how big their order is.\n2. Score each customer: minutes waited times 2, plus order size.\n3. The player serves the customer with the highest score first.\n4. If the player serves someone else, lose happiness points.\n5. Repeat until all customers are served or time runs out.',
+  win:'Serve all customers with at least 3 happiness points left.',
+  algo:['Steps 2 and 3 are the algorithm: a priority score ranks who is served first.','Los pasos 2 y 3 son el algoritmo: un puntaje de prioridad ordena a quién se atiende primero.'],
+  edge:['Two customers with the same score','A customer who has waited a very long time with a tiny order','Time runs out on the last customer','Serving in the wrong order three times'],
+  edgeEs:['Dos clientes con el mismo puntaje','Un cliente que esperó muchísimo con un pedido pequeño','Se acaba el tiempo con el último cliente','Atender en el orden equivocado tres veces'],
+  twist:['Change the score rule and see who gets served first','Add a VIP customer','Make it your school cafeteria or your own restaurant'],twistEs:['Cambiar la regla de puntaje y ver a quién se atiende primero','Agregar un cliente VIP','Hacerlo tu cafetería escolar o tu propio restaurante']},
+ {id:'pattern',lvl:'Starter',eng:'predict',en:'Pattern Spotter',es:'Detector de patrones',
+  pitch:['See a number pattern, predict the next number, and build a streak.','Mira un patrón de números, predice el siguiente y arma una racha.'],
+  pieces:'a number pattern, a guess box, a streak counter, a level counter',
+  steps:'1. Show a number pattern, like 2, 4, 6, 8.\n2. The player types the next number.\n3. If the guess matches the rule, add 1 to the streak and go to a harder pattern.\n4. Otherwise, reset the streak to 0 and show the rule.\n5. Repeat until the streak reaches 5.',
+  win:'Reach a streak of 5 correct predictions.',
+  algo:['Steps 1 to 3 are the algorithm: find the rule in the data, then use it to predict, which is what a model does.','Los pasos 1 a 3 son el algoritmo: encontrar la regla en los datos y usarla para predecir, que es lo que hace un modelo.'],
+  edge:['A pattern that goes down instead of up','A pattern with two different rules mixed','Typing the wrong answer on the last step of a streak','Typing a blank or a letter'],
+  edgeEs:['Un patrón que baja en vez de subir','Un patrón con dos reglas mezcladas','Escribir la respuesta equivocada en el último paso de una racha','Escribir algo en blanco o una letra'],
+  twist:['Add patterns with multiplying or squares','Make the rule hidden and let players guess the rule','Add a time bonus for fast answers'],twistEs:['Agregar patrones con multiplicación o cuadrados','Esconder la regla y dejar que los jugadores adivinen la regla','Agregar un bono de tiempo por respuestas rápidas']},
+ {id:'treasure',lvl:'Medium',eng:'search',en:'Treasure Map',es:'Mapa del tesoro',
+  pitch:['Find hidden treasure on a 5 by 5 grid with hot and cold clues.','Encuentra un tesoro escondido en una cuadrícula de 5 por 5 con pistas de caliente y frío.'],
+  pieces:'a 5 by 5 grid, a hidden treasure square, a guess counter, hot and cold messages',
+  steps:'1. Hide the treasure in a random square of a 5 by 5 grid.\n2. The player clicks a square.\n3. If it is the treasure, the game is won.\n4. If the square is 1 or 2 steps away, say hot. Otherwise, say cold.\n5. Count the guess and repeat until the treasure is found.',
+  win:'Find the treasure in 6 guesses or fewer.',
+  algo:['Steps 3 to 5 are the algorithm: each clue narrows the search, like the higher and lower clues in a number search.','Los pasos 3 a 5 son el algoritmo: cada pista reduce la búsqueda, como las pistas de mayor y menor en una búsqueda de números.'],
+  edge:['The treasure in a corner','The treasure in the center','Clicking the same square twice','Clicking exactly 2 squares away'],
+  edgeEs:['El tesoro en una esquina','El tesoro en el centro','Hacer clic dos veces en la misma casilla','Hacer clic exactamente a 2 casillas'],
+  twist:['Make the grid bigger and the guess limit smaller','Add a pirate who moves the treasure once','Add warm and very hot clues'],twistEs:['Hacer la cuadrícula más grande y el límite de intentos más pequeño','Agregar un pirata que mueva el tesoro una vez','Agregar pistas tibio y muy caliente']}
+];
+const IB={}; IDEAS.forEach(i=>IB[i.id]=i);
+const SRC=[['own','My own original idea','Mi propia idea original'],['adapted','Adapted from an example (I changed at least 3 important things)','Adaptada de un ejemplo (cambié al menos 3 cosas importantes)'],['library','An example idea from the library, as it is','Una idea de ejemplo de la biblioteca, tal como está']];
+const SRCB={}; SRC.forEach(s=>SRCB[s[0]]=s);
+
 const B=(en,es,c)=>`<span class="bi${c?' '+c:''}"><span class="en">${en}</span><span class="es">${es}</span></span>`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
@@ -432,14 +511,14 @@ const PAL=[{id:'teal',n:['Teal','Verde azulado'],band:'#0F2238',acc:'#14907F',so
 const PB={}; PAL.forEach(p=>PB[p.id]=p);
 const TESTS=[['play3','Playtest with at least 3 different people','Probar con al menos 3 personas distintas'],['count','Count how many turns a round takes','Contar cuántos turnos dura una ronda'],['fair','Check that no player wins every time','Revisar que ningún jugador gane siempre'],['time','Time a full round','Cronometrar una ronda completa'],['confuse','Ask players what confused them','Preguntar a los jugadores qué los confundió']];
 const TB={}; TESTS.forEach(t=>TB[t[0]]=t);
-const BUILDS=[['paper','A paper or card game I can play in class','Un juego de papel o cartas que se pueda jugar en clase'],['board','A board game with pieces I make','Un juego de mesa con piezas que yo haga'],['digital','A digital game, with AI helping me (I will read and test its code)','Un juego digital, con ayuda de IA (leeré y probaré su código)']];
+const BUILDS=[['canva','A digital game built with Canva Code (I will read and test its code)','Un juego digital hecho con Canva Code (leeré y probaré su código)'],['paper','A paper or card game I can play in class','Un juego de papel o cartas que se pueda jugar en clase'],['board','A board game with pieces I make','Un juego de mesa con piezas que yo haga']];
 const BLD={}; BUILDS.forEach(b=>BLD[b[0]]=b);
 const PQ=[['Could you play the game from just these steps?','¿Podrías jugar solo con estos pasos?'],['Can you point to the step where the algorithm is?','¿Puedes señalar el paso donde está el algoritmo?'],['Is it fair? No player always wins and cheating is hard.','¿Es justo? Ningún jugador siempre gana y es difícil hacer trampa.'],['Does it sound fun to play?','¿Suena divertido para jugar?']];
 const PA=[['yes','Yes','Sí'],['no','No','No'],['unsure','Not sure','No estoy seguro']];
 const DECIDE=/\b(if|otherwise|else|when|unless|then)\b/i, REPEAT=/\b(repeat|again|until|each|every|while|keep|continue|next player|round)\b/i;
 
 /* ================= state ================= */
-function fresh(){return {v:1,name:'',period:'',lang:'en',stage:'welcome',d:{eng:'',name:'',tag:'',pal:'teal',players:'2',pieces:'',steps:'',win:'',algo:'',brk:'',tests:{},build:''},peer:{name:'',a:['','','',''],sug:''},rev:false,change:'',peerDone:false};}
+function fresh(){return {v:1,name:'',period:'',lang:'en',stage:'welcome',d:{eng:'',name:'',tag:'',pal:'teal',players:'2',pieces:'',steps:'',win:'',algo:'',brk:'',tests:{},build:'',src:'',idea:'',diff:''},peer:{name:'',a:['','','',''],sug:''},rev:false,change:'',peerDone:false};}
 let S;
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY)); if(o&&o.v===1&&o.d&&o.peer) return o;}catch(e){} return fresh();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -463,6 +542,9 @@ function textNeeds(){
   const d=S.d, m=[]; const need=(v,n,en,es)=>{ if(len(v)<n) m.push(B(`${en}: ${n-len(v)} more letters.`,`${es}: faltan ${n-len(v)} letras.`)); };
   need(d.name,3,'Game name','Nombre del juego'); need(d.tag,10,'Tagline','Eslogan'); need(d.win,15,'How you win','Cómo se gana'); need(d.algo,20,'Where the algorithm is','Dónde está el algoritmo'); need(d.brk,20,'One way to break it, and your fix','Una forma de romperlo y tu arreglo');
   if(Object.values(d.tests).filter(Boolean).length<2) m.push(B('Pick at least 2 ways you will test your game.','Elige al menos 2 formas de probar tu juego.'));
+  if(!d.src) m.push(B('Pick where your idea came from.','Elige de dónde vino tu idea.'));
+  else if(d.src==='own') need(d.diff,30,'What makes your idea different from the examples','Qué hace distinta tu idea de los ejemplos');
+  else if(d.src==='adapted') need(d.diff,40,'The 3 or more things you changed from the example','Las 3 o más cosas que cambiaste del ejemplo');
   if(!d.build) m.push(B('Pick what you plan to build.','Elige qué planeas construir.'));
   return m;
 }
@@ -521,7 +603,11 @@ function controlsHTML(){
   <label class="f">${B('7. One way a player could cheat or break the rules, and your fix','7. Una forma en que un jugador podría hacer trampa o romper las reglas, y tu arreglo')}<textarea data-t="brk" maxlength="220" style="min-height:70px">${esc(d.brk)}</textarea></label>
   <div style="font-weight:700;margin-top:12px">${B('8. How will you test it? (pick at least 2)','8. ¿Cómo lo probarás? (elige al menos 2)')}</div>
   ${TESTS.map(t=>`<label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input type="checkbox" data-test="${t[0]}" ${d.tests[t[0]]?'checked':''} style="width:20px;height:20px"> ${B(esc(t[1]),esc(t[2]),'inline')}</label>`).join('')}
-  <label class="f">${B('9. What will you build over the next two weeks?','9. ¿Qué construirás durante las próximas dos semanas?')}<select data-c="build"><option value="">${esc('Pick one / Elige uno')}</option>${BUILDS.map(b=>`<option value="${b[0]}" ${d.build===b[0]?'selected':''}>${esc(b[1])} / ${esc(b[2])}</option>`).join('')}</select></label>`;
+  <label class="f">${B('9. What will you build over the next two weeks?','9. ¿Qué construirás durante las próximas dos semanas?')}<select data-c="build"><option value="">${esc('Pick one / Elige uno')}</option>${BUILDS.map(b=>`<option value="${b[0]}" ${d.build===b[0]?'selected':''}>${esc(b[1])} / ${esc(b[2])}</option>`).join('')}</select></label>
+  <label class="f">${B('10. Where did your idea come from?','10. ¿De dónde vino tu idea?')}<select data-c="src"><option value="">${esc('Pick one / Elige uno')}</option>${SRC.map(x=>`<option value="${x[0]}" ${d.src===x[0]?'selected':''}>${esc(x[1])} / ${esc(x[2])}</option>`).join('')}</select></label>
+  ${d.src==='own'?`<label class="f">${B('What makes your idea different from all the examples? (30+ letters)','¿Qué hace distinta tu idea de todos los ejemplos? (30+ letras)')}<textarea data-t="diff" maxlength="300" style="min-height:70px">${esc(d.diff)}</textarea></label>`:''}
+  ${d.src==='adapted'?`<label class="f">${B('Name at least 3 important things you changed from the example (40+ letters)','Nombra al menos 3 cosas importantes que cambiaste del ejemplo (40+ letras)')}<textarea data-t="diff" maxlength="300" style="min-height:70px">${esc(d.diff)}</textarea></label>`:''}
+  <p class="muted" style="margin:4px 0 0">${B('Original ideas earn the most bonus points. Adapted ideas earn some. A library idea built as it is earns full project credit but no bonus.','Las ideas originales ganan más puntos extra. Las adaptadas ganan algunos. Una idea de la biblioteca construida tal cual gana el crédito completo del proyecto pero sin puntos extra.')}</p>`;
 }
 function designNeedHTML(){
   const bad=algoChecks().filter(c=>!c.tip&&!c.ok), m=textNeeds(); let h='';
@@ -530,6 +616,13 @@ function designNeedHTML(){
   if(S.rev&&len(S.change)<20) h+=`<div style="margin-top:6px">${B('What I changed or why I kept it: ','Qué cambié o por qué lo dejé: ','inline')}${needLetters(len(S.change),20)}</div>`;
   return h;
 }
+
+function ideaLibrary(){
+  const d=S.d;
+  return `<section class="card"><details ${d.idea||d.eng?'':'open'}><summary style="cursor:pointer;font-weight:700;font-size:18px">${B('Need an idea? See example games that meet every requirement','¿Necesitas una idea? Mira juegos de ejemplo que cumplen todos los requisitos')}</summary>
+    <p class="muted" style="margin:8px 0">${B('Each example fits Canva Code: one screen, no saving between visits, and no online multiplayer. You can build one as it is, adapt it, or invent your own. Your own original idea earns bonus points.','Cada ejemplo funciona con Canva Code: una pantalla, sin guardar entre visitas y sin multijugador en línea. Puedes construir uno tal como está, adaptarlo o inventar el tuyo. Tu propia idea original gana puntos extra.')}</p>
+    <div class="engines">${IDEAS.map(i=>`<div class="item" style="margin:0"><div class="nm" style="font-family:Cambria,Georgia,serif;font-weight:700;font-size:19px">${B(esc(i.en),esc(i.es),'inline')} <span class="pill">${esc(i.lvl)} · ${B(esc(EB[i.eng].n[0]),esc(EB[i.eng].n[1]),'inline')}</span></div><div style="font-size:14px;margin:6px 0">${B(esc(i.pitch[0]),esc(i.pitch[1]))}</div><button class="btn ghost" style="min-height:0;padding:6px 12px" data-act="useidea" data-id="${i.id}">${d.idea===i.id?B('Using this idea ✓','Usando esta idea ✓','inline'):B('Use this idea','Usar esta idea','inline')}</button></div>`).join('')}</div></details></section>`;
+}
 function viewDesign(){
   const ready=canPeer()&&(!S.rev||len(S.change)>=20);
   const fb=S.rev?`<section class="card"><h2 style="font-size:20px">${B('Your partner\'s play-it check','La revisión de juego de tu compañero')}</h2><p style="margin:0 0 6px">${B('From','De','inline')}: <strong>${esc(S.peer.name)}</strong></p>${PQ.map((q,i)=>{const a=PA.find(z=>z[0]===S.peer.a[i])||PA[2]; return `<div style="margin:4px 0">${B(esc(q[0]),esc(q[1]))} <strong>→ ${B(esc(a[1]),esc(a[2]),'inline')}</strong></div>`;}).join('')}<div class="fb">${B('Suggestion: ','Sugerencia: ','inline')}${esc(S.peer.sug)}</div>
@@ -537,6 +630,7 @@ function viewDesign(){
   return `${stepper()}
   <section class="card" style="margin-top:12px"><h2>${S.rev?B('Revise your game','Mejora tu juego'):B('Design your game','Diseña tu juego')}</h2>
     <p class="lead">${S.rev?B('Use your partner\'s check to make the rules clearer. Every required check still has to pass.','Usa la revisión de tu compañero para aclarar las reglas. Todas las revisiones obligatorias deben seguir en verde.'):B('A good algorithm game has clear steps, at least one decision, and a repeat. Fill in the nine parts. The checks on the right update as you write.','Un buen juego de algoritmo tiene pasos claros, al menos una decisión y una repetición. Llena las nueve partes. Las revisiones de la derecha se actualizan mientras escribes.')}</p></section>
+  ${S.rev?'':ideaLibrary()}
   ${fb}
   <div class="two2"><section class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:6px">${B('Your game pitch','La presentación de tu juego')}</h3><div id="posterbox">${posterHTML()}</div></section>
     <section class="card" style="margin-top:16px"><h3 style="font-size:19px;margin-bottom:6px">${B('Algorithm check','Revisión del algoritmo')}</h3><div id="checkbox">${checksHTML()}</div><div id="ctrlbox" style="margin-top:12px">${controlsHTML()}</div></section></div>
@@ -585,6 +679,7 @@ function buildPDF(){
   PQ.forEach((q,i)=>{const a=PA.find(z=>z[0]===S.peer.a[i])||PA[2]; d.line((i+1)+'. '+q[0]+' / '+q[1]+'   ->   '+a[1]+' / '+a[2],{size:10});});
   d.para('Suggestion / Sugerencia: '+S.peer.sug.trim());
   d.heading('What I changed, or why I kept it','Qué cambié, o por qué lo dejé'); d.para(S.change.trim()||'—');
+  d.heading('Where the idea came from','De dónde vino la idea'); d.line('Idea source / Origen de la idea: '+(SRCB[D.src]?SRCB[D.src][1]+' / '+SRCB[D.src][2]:'—')+(D.idea&&IB[D.idea]?'     Library idea / Idea de la biblioteca: '+IB[D.idea].en:'')); if(D.diff.trim()) d.para((D.src==='own'?'What makes it different / Qué la hace distinta: ':'What I changed / Qué cambié: ')+D.diff.trim());
   d.heading('Test plan and build plan','Plan de pruebas y plan de construcción');
   Object.keys(D.tests).filter(k=>D.tests[k]).forEach(k=>d.line('[x]  '+TB[k][1]+' / '+TB[k][2],{size:10}));
   d.line('Build plan / Plan de construcción: '+(BLD[D.build]?BLD[D.build][1]+' / '+BLD[D.build][2]:'—'),{size:10});
@@ -595,6 +690,7 @@ function summary(){
    'GAME: '+D.name.trim(),'TAGLINE: '+D.tag.trim(),'ENGINE: '+(eng?eng.n[0]:'—')+'   PLAYERS: '+D.players,'PIECES: '+list(D.pieces).join(', '),'','ONE TURN:'];
   stepLines(D.steps).forEach((s,i)=>L.push((i+1)+'. '+s)); L.push('','WIN: '+D.win.trim(),'WHERE THE ALGORITHM IS: '+D.algo.trim(),'HOW IT COULD BREAK AND THE FIX: '+D.brk.trim(),'');
   algoChecks().forEach(c=>L.push((c.tip?'TIP ':(c.ok?'PASS ':'FAIL '))+c.en));
+  L.push('','IDEA SOURCE: '+(SRCB[D.src]?SRCB[D.src][1]:'—')+(D.idea&&IB[D.idea]?' ('+IB[D.idea].en+')':'')+(D.diff.trim()?'; '+D.diff.trim():''));
   L.push('','PARTNER: '+S.peer.name.trim()); PQ.forEach((q,i)=>L.push((i+1)+'. '+q[0]+' -> '+((PA.find(z=>z[0]===S.peer.a[i])||PA[2])[1]))); L.push('Suggestion: '+S.peer.sug.trim(),'','WHAT I CHANGED OR WHY I KEPT IT:',S.change.trim(),'','TESTS: '+Object.keys(D.tests).filter(k=>D.tests[k]).map(k=>TB[k][1]).join('; '),'BUILD: '+(BLD[D.build]?BLD[D.build][1]:'—')); return L.join('\n');
 }
 function doPDF(){
@@ -640,7 +736,7 @@ function peerRefresh(){const m=peerNeed(); const n=$('#peerneed'); if(n) n.inner
 document.addEventListener('change',e=>{
   const t=e.target; if(S.stage!=='design') return;
   if(t.dataset&&t.dataset.test){ S.d.tests[t.dataset.test]=t.checked; liveDesign(); return; }
-  if(t.dataset&&t.dataset.c&&t.tagName==='SELECT'){ S.d[t.dataset.c]=t.value; liveDesign(); return; }
+  if(t.dataset&&t.dataset.c&&t.tagName==='SELECT'){ S.d[t.dataset.c]=t.value; if(t.dataset.c==='src'){ render(); return; } liveDesign(); return; }
 });
 function doCopy(){
   const ta=$('#sumbox'); ta.value=summary(); const m=$('#copymsg');
@@ -652,6 +748,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]'); if(!t||t.disabled) return; const a=t.dataset.act;
   if(a==='lang'){S.lang=t.dataset.l; render();}
   else if(a==='start'){ if(S.name.trim().length>=2) go('design'); }
+  else if(a==='useidea'){ const i=IB[t.dataset.id]; if(i){ const d=S.d; d.name=i.en; d.tag=i.pitch[0]; d.eng=i.eng; d.pieces=i.pieces; d.steps=i.steps; d.win=i.win; d.algo=i.algo[0]; d.src='library'; d.idea=i.id; d.diff=''; if(!d.build) d.build='canva'; const y=window.scrollY; render(); window.scrollTo(0,y); } }
   else if(a==='eng'){ S.d.eng=t.dataset.id; const cb=$('#ctrlbox'); const y=window.scrollY; render(); window.scrollTo(0,y); }
   else if(a==='topeer'){ if(canPeer()) go('peer'); }
   else if(a==='backdesign'){ go('design'); }
