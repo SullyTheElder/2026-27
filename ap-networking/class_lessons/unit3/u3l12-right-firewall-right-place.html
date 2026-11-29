@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3L12: Right Firewall, Right Place</title>
+<style>
+  :root{
+    --navy:#0B1F3A; --green:#8FC53E; --cream:#F4F1E9; --gold:#D9A441;
+    --ink:#1b2430; --muted:#55606e; --line:#d9d3c3; --card:#ffffff;
+    --head: Cambria, "Iowa Old Style", Georgia, serif;
+    --body: Calibri, Inter, "Segoe UI", Arial, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+  a{color:var(--navy)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .topbar{background:var(--navy);color:#fff;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar .brand{font-family:var(--head);font-weight:700;letter-spacing:.02em}
+  .topbar a{color:var(--green);text-decoration:none;font-weight:600}
+  .topbar a:hover{text-decoration:underline}
+  main{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  .eyebrow{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0}
+  h1{font-family:var(--head);color:var(--navy);font-size:2.1rem;line-height:1.2;margin:.2em 0 .1em}
+  .sub{color:var(--muted);margin:0 0 18px}
+  h2{font-family:var(--head);color:var(--navy);font-size:1.5rem;margin:36px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--green)}
+  h3{font-family:var(--head);color:var(--navy);margin:20px 0 6px;font-size:1.15rem}
+  .idbar{display:flex;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:14px 0 8px}
+  .idbar label{display:flex;gap:8px;align-items:center;font-weight:600}
+  input[type=text],textarea{font:inherit;border:1px solid #b8b09b;border-radius:6px;padding:7px 9px;background:#fff;color:var(--ink);width:100%}
+  .idbar input[type=text]{width:220px}
+  .idbar .period{width:90px}
+  textarea{min-height:74px;resize:vertical}
+  table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0 16px;font-size:.98rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  td input[type=text]{padding:5px 7px}
+  .scroll{overflow-x:auto}
+  code,.mono{font-family:var(--mono);background:#eef0e4;border-radius:4px;padding:1px 6px;font-size:.92em}
+  .callout{background:#fff;border-left:6px solid var(--green);border-radius:6px;padding:12px 16px;margin:14px 0}
+  .callout.note{border-left-color:var(--gold)}
+  .mission{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--green);border-radius:10px;padding:16px 20px;margin:18px 0;break-inside:avoid}
+  .mission h3{margin-top:0;display:flex;align-items:center;gap:12px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--green);font-family:var(--head);font-weight:700;flex:none}
+  .time{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--muted);background:var(--cream);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .goal{font-weight:600;color:var(--navy);margin:.2em 0 .6em}
+  ol.steps{padding-left:22px;margin:.4em 0}
+  ol.steps li{margin:.35em 0}
+  .check{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:8px;padding:10px 12px;margin:12px 0 6px}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--navy);flex:none}
+  details{background:#fbfaf5;border:1px dashed #b8b09b;border-radius:8px;padding:8px 12px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  .lights{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
+  .lights span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 6px;font-size:.95rem}
+  .dot{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.25)}
+  .dot.g{background:#2fb344}.dot.a{background:#f59f00}.dot.r{background:#e03131}
+  .stretch{border-left-color:var(--gold)}
+  .stretch .badge{color:var(--gold)}
+  dl.vocab dt{font-weight:700;color:var(--navy);margin-top:10px}
+  dl.vocab dd{margin:0 0 0 0}
+  .actions{margin:26px 0 6px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  button.pdf{font:inherit;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+  button.pdf:hover{background:#163459}
+  .hint{color:var(--muted);font-size:.92rem}
+  .diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:14px 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .ai{background:#fff;border:1px solid var(--line);border-left:8px solid var(--navy);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .ai .label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+  .prompt{background:#eef0e4;border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.95rem}
+  .designs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .designs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .designs svg{width:100%;height:auto;display:block}
+  .designs figcaption{font-weight:700;color:var(--navy);text-align:center;margin-top:4px}
+  select{font:inherit;border:1px solid #b8b09b;border-radius:6px;padding:5px 7px;background:#fff;color:var(--ink);max-width:100%}
+  @media (max-width:760px){ .designs{grid-template-columns:1fr} }
+  main.wide{max-width:1240px}
+  .layout{display:grid;grid-template-columns:1fr;gap:24px}
+  @media (min-width:1050px){ .layout{grid-template-columns:minmax(0,1fr) 470px;align-items:start} .col-router{position:sticky;top:10px} }
+  .sr{position:absolute;left:-9999px}
+  .router{background:#e9edf2;border:2px solid #7b8794;border-radius:10px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1f2933}
+  .router .bar{display:flex;gap:8px;align-items:center;background:#cbd2d9;padding:8px 10px}
+  .router .lights{display:flex;gap:5px}.router .lights i{width:10px;height:10px;border-radius:50%;background:#7b8794;display:inline-block}
+  .router .urlbox{flex:1;margin:0}.router .urlbox input{width:100%;padding:6px 8px;border:1px solid #9aa5b1;border-radius:14px;background:#fff;font:inherit}
+  .router button{font:inherit;font-weight:700;background:#2c5282;color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+  .router button.alt{background:#fff;color:#2c5282;border:1px solid #2c5282}
+  .router button:hover{filter:brightness(1.1)}
+  .router .pane{padding:12px 14px}
+  .router h4{margin:0 0 4px;font-size:1.05rem}
+  .router label{display:block;margin:8px 0;font-weight:600}
+  .router label.inline{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+  .router input[type=text],.router input[type=password],.router input[type=number],.router select{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid #9aa5b1;border-radius:5px;font:inherit;background:#fff}
+  .router input[type=checkbox]{width:auto;margin-top:3px}
+  .router fieldset{border:1px solid #9aa5b1;border-radius:6px;margin:10px 0;padding:6px 10px 10px}
+  .router .tabs{display:flex;background:#cbd2d9;border-top:1px solid #9aa5b1}
+  .router .tabs button{flex:1;border-radius:0;background:#cbd2d9;color:#1f2933;font-weight:600;border-right:1px solid #9aa5b1;padding:9px 6px}
+  .router .tabs button[aria-selected=true]{background:#e9edf2;color:#2c5282;box-shadow:inset 0 -3px 0 #2c5282}
+  .router .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .router .foot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #9aa5b1;background:#dfe4ea}
+  .router .msg{min-height:1.2em;margin:8px 0 0;color:#2c5282;font-weight:600}
+  .router .muted{color:#52606d}
+  .router ul.checks{list-style:none;margin:8px 0 0;padding:0}
+  .router ul.checks li{padding:5px 8px;margin:4px 0;border-radius:5px;background:#fff;border-left:5px solid}
+  .router ul.checks li.ok{border-color:#2f855a}.router ul.checks li.bad{border-color:#c53030}
+  .router .out p{margin:5px 0;padding:5px 8px;border-radius:5px;background:#fff;border-left:5px solid #7b8794}
+  .router .out p.ok{border-color:#2f855a}.router .out p.bad{border-color:#c53030;font-weight:600}.router .out p.muted{color:#52606d}
+  @media print{ .col-router{display:none} .layout{display:block} }
+  textarea.auto{min-height:36px;height:36px;resize:none;overflow:hidden;line-height:1.35;vertical-align:top}
+  td textarea.auto{padding:5px 7px}
+  .pc{display:none}
+  .ports{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 10px}
+  .router .port{font:inherit;border:2px solid #7b8794;border-radius:6px;background:#fff;color:#1f2933;padding:3px 0 2px;cursor:pointer;line-height:1.1}
+  .router .port .n{display:block;font-weight:700;font-size:.8rem}.router .port .l{display:block;font-size:.95rem;min-height:1.1em}
+  .router .port.up{border-color:#2f855a;background:#e6f4ea}.router .port.shut{border-color:#c53030;background:#fdecea}.router .port.empty{background:#f1f3f5}
+  .router .port.sel{outline:3px solid #2c5282;outline-offset:1px}
+  .router .mini{font:inherit;font-size:.8rem;padding:2px 7px;background:#fff;color:#2c5282;border:1px solid #2c5282;border-radius:4px;margin-left:6px;cursor:pointer}
+  .router ul.list{list-style:none;margin:6px 0;padding:0}.router ul.list li{padding:3px 0;border-bottom:1px dotted #9aa5b1}
+  .router table{width:100%;border-collapse:collapse;font-size:.85rem;background:#fff;margin:6px 0}
+  .router th,.router td{border:1px solid #cbd2d9;padding:4px 5px;text-align:left;vertical-align:top}
+  .router th{background:#d9e2ec;color:#1f2933}.router td select{margin:0;padding:3px;font-size:.82rem}
+  .router td.ok{color:#2f855a;font-weight:700}.router td.bad{color:#c53030;font-weight:700}.router td.warn{color:#9c4221;font-size:.8rem}
+  .router tr.fake td{background:#fdecea}.router tr.implicit td{background:#f1f3f5;color:#52606d}
+  .barwrap{background:#cbd2d9;border-radius:6px;height:16px;overflow:hidden}.barwrap div{height:100%;background:#2c5282;width:0}.barwrap div.full{background:#c53030}
+  .router .ctl{display:flex;gap:2px;flex-wrap:nowrap}.router .ctl .mini{margin-left:0}
+  .router .lock{background:#fff8e1;border-left:5px solid #d69e2e}
+  .router h5{margin:10px 0 4px;font-size:.95rem}
+  @media (min-width:1050px){ .layout{grid-template-columns:minmax(0,1fr) 560px} }
+  .spot{background:#fff;border:1px solid #cbd2d9;border-radius:8px;padding:8px 10px;margin:8px 0}
+  .spot .hd{font-weight:700;color:#1f2933}.spot .dd{color:#52606d;font-size:.85rem;margin:2px 0 6px}
+  .spot select{width:100%}.spot .res{margin-top:6px;padding:6px 8px;border-radius:5px;font-weight:600;font-size:.88rem}
+  .spot .res.ok{background:#e6f4ea;color:#1e6b43}.spot .res.bad{background:#fdecea;color:#a12622}
+  .router .plan select{width:100%}
+  .map2{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:12px 0}.map2 svg{width:100%;height:auto;display:block}
+  @media (max-width:640px){ h1{font-size:1.65rem} .time{display:none} }
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    .topbar,.actions,.noprint{display:none !important}
+    main{max-width:none;padding:0}
+    .mission,.callout,table,tr{break-inside:avoid}
+    .mission{border:1px solid #999;border-left:6px solid #555}
+    h2{break-after:avoid}
+    textarea{display:none !important}
+    .pc{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #888;border-radius:6px;padding:5px 7px;min-height:1.9em;line-height:1.35;background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">🐾 Bulldog Networking — AP Networking</span>
+  <a href="https://whatwasithinking.us/ap-networking/index.html">← Back to AP Networking</a>
+</div>
+
+<main class="wide">
+  <p class="eyebrow">AP Networking · Local Unit 3 · U3L12</p>
+  <h1>Right Firewall, Right Place</h1>
+  <p class="sub">Choosing a firewall for a scenario — CB 3.5.B (activity first, concept after)</p>
+
+  <div class="idbar">
+    <label>Name: <input type="text" id="name" autocomplete="name"></label>
+    <label>Period: <input type="text" id="period" class="period"></label>
+  </div>
+  <p class="hint noprint">Your choices and results show up in the "Firewall Plan Evidence" table, which prints with your page. Nothing is saved or sent anywhere. When you finish, use "Download as PDF" to save a copy to turn in.</p>
+
+  <h2>The Situation</h2>
+  <p>You've audited the <strong>Bulldog Esports Invitational</strong> network and chosen controls. Now the committee is ready to buy <strong>firewalls</strong>, and they need your plan. Firewalls come in different kinds and go in different places, and each one costs money. Six spots on the network need a decision.</p>
+  <div class="map2"><svg viewBox="0 0 760 360" role="img" aria-labelledby="t1 d1" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Inter, Arial, sans-serif">
+<title id="t1">Where firewalls could go in the Invitational network</title>
+<desc id="d1">The internet connects to the router at the internet edge (badge 1). Behind the router are a guest Wi-Fi network with 120 phones, a staff network with roaming coaches' and referees' devices (badge 5), a servers zone with the Tournament Server and PlayerRoster file (badge 3), a public web servers area (badge 4), and scoreboards and ticket scanners (badge 6). Badge 2 marks the link between the guest Wi-Fi and the staff network.</desc>
+<rect x="320" y="6" width="120" height="28" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="380.0" y="24.0" text-anchor="middle" font-size="13" fill="#1b2430">Internet</text><line x1="380" y1="34" x2="380" y2="64" stroke="#0B1F3A" stroke-width="2"/>
+<rect x="320" y="64" width="120" height="32" rx="6" fill="#0B1F3A" stroke="#0B1F3A" stroke-width="1.5"/><text x="380.0" y="84.0" text-anchor="middle" font-size="13" fill="#8FC53E">Router</text><circle cx="440" cy="64" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="440" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">1</text>
+<line x1="380" y1="96" x2="380" y2="126" stroke="#0B1F3A" stroke-width="2"/><line x1="380" y1="126" x2="120" y2="126" stroke="#0B1F3A" stroke-width="2"/><line x1="120" y1="126" x2="120" y2="150" stroke="#0B1F3A" stroke-width="2"/><line x1="380" y1="126" x2="640" y2="126" stroke="#0B1F3A" stroke-width="2"/><line x1="640" y1="126" x2="640" y2="150" stroke="#0B1F3A" stroke-width="2"/><line x1="380" y1="126" x2="380" y2="150" stroke="#0B1F3A" stroke-width="2"/>
+<rect x="30" y="150" width="180" height="44" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="120.0" y="176.0" text-anchor="middle" font-size="12" fill="#1b2430">Guest Wi-Fi (120 phones)</text><rect x="290" y="150" width="180" height="44" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="380.0" y="176.0" text-anchor="middle" font-size="12" fill="#1b2430">Staff network</text><rect x="550" y="150" width="180" height="44" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="640.0" y="176.0" text-anchor="middle" font-size="12" fill="#1b2430">Public web servers</text><circle cx="730" cy="150" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="730" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">4</text>
+<line x1="210" y1="172" x2="290" y2="172" stroke="#0B1F3A" stroke-width="2"/><circle cx="250" cy="172" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="250" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">2</text>
+<line x1="380" y1="194" x2="380" y2="230" stroke="#0B1F3A" stroke-width="2"/><line x1="380" y1="230" x2="170" y2="230" stroke="#0B1F3A" stroke-width="2"/><line x1="170" y1="230" x2="170" y2="254" stroke="#0B1F3A" stroke-width="2"/><line x1="380" y1="230" x2="590" y2="230" stroke="#0B1F3A" stroke-width="2"/><line x1="590" y1="230" x2="590" y2="254" stroke="#0B1F3A" stroke-width="2"/>
+<rect x="80" y="254" width="180" height="44" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="170.0" y="280.0" text-anchor="middle" font-size="12" fill="#1b2430">Scoreboards, scanners</text><circle cx="260" cy="254" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="260" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">6</text><rect x="500" y="254" width="180" height="44" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="590.0" y="280.0" text-anchor="middle" font-size="12" fill="#1b2430">Servers zone</text><circle cx="680" cy="254" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="680" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">3</text>
+<rect x="290" y="300" width="180" height="40" rx="6" fill="#fff" stroke="#0B1F3A" stroke-width="1.5"/><text x="380.0" y="324.0" text-anchor="middle" font-size="12" fill="#1b2430">Roaming tablets, laptops</text><line x1="380" y1="230" x2="380" y2="300" stroke="#0B1F3A" stroke-width="2"/><circle cx="470" cy="300" r="12" fill="#8FC53E" stroke="#0B1F3A" stroke-width="2"/><text x="470" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F3A">5</text>
+</svg></div>
+
+  <div class="layout">
+    <div class="col-missions">
+      <h2>Mission Board</h2>
+
+      <section class="mission" aria-labelledby="m1">
+        <h3 id="m1"><span class="badge">1</span> Make a First Plan <span class="time">about 12 min</span></h3>
+        <p class="goal">Goal: choose a firewall (or none) for each of the six numbered spots.</p>
+        <ol class="steps">
+          <li>In the Firewall Planner, read each spot and pick the option you think fits best.</li>
+          <li>Watch your <strong>cost</strong> as you go. The default budget is <strong>14 points</strong>.</li>
+          <li>Press <strong>Apply my plan</strong>.</li>
+        </ol>
+        <div class="check"><input type="checkbox" id="c1"><label for="c1">Checkpoint: I picked an option for all six spots and applied my plan.</label></div>
+      </section>
+
+      <section class="mission" aria-labelledby="m2">
+        <h3 id="m2"><span class="badge">2</span> Read the Results and Fix Your Plan <span class="time">about 12 min</span></h3>
+        <p class="goal">Goal: turn every spot into a ✔ within the budget.</p>
+        <ol class="steps">
+          <li>✔ means a good match, ⚠ means it works but has a drawback, ✘ means it doesn't fit.</li>
+          <li>Read the reason for every ⚠ and ✘. Change your choice and apply again.</li>
+        </ol>
+        <p>Which spot was hardest to decide, and why? </p>
+        <textarea aria-label="Hardest spot to decide"></textarea>
+        <div class="check"><input type="checkbox" id="c2"><label for="c2">Checkpoint: all six spots show ✔ within 14 points.</label></div>
+      </section>
+
+      <section class="mission stretch" aria-labelledby="m3">
+        <h3 id="m3"><span class="badge">★</span> Challenge: Tighter Budget <span class="time">about 8 min</span></h3>
+        <p>Switch the budget to <strong>10 points</strong>. You can't have a ✔ everywhere now. Decide where to accept a ⚠, and defend your choices.</p>
+        <textarea aria-label="Challenge plan and trade-offs"></textarea>
+      </section>
+    </div>
+
+    <div class="col-router noprint-sticky">
+      <h2>Firewall Planner</h2>
+      <div class="router" id="lab">
+        <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><strong>Firewall planner</strong></div>
+        <div class="pane plan">
+          <p><label>Budget <select id="budget" aria-label="Budget"><option value="14">14 points</option><option value="10">10 points (challenge)</option></select></label></p>
+          <p><span class="stat" id="costStat">Cost so far: 0 of 14 points</span></p>
+          <div id="planBody"></div>
+          <div class="row"><button type="button" id="applyBtn">Apply my plan</button><button type="button" id="resetBtn" class="alt">Clear everything</button></div>
+          <p id="sumMsg" class="msg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="mission" aria-labelledby="ev">
+    <h3 id="ev"><span class="badge">✔</span> Your Firewall Plan Evidence <span class="time">fills in by itself</span></h3>
+    <p class="hint">This table reads your choices and the last plan you applied, and prints with your page.</p>
+    <div id="evidence"></div>
+  </section>
+
+  <h2>Concept: Choosing a Firewall</h2>
+  <div class="callout">
+    <p>Firewalls create areas with different access levels and prevent unauthorized access and movement between zones. To pick one, consider:</p>
+    <ul>
+      <li>the <strong>level of traffic inspection</strong> you need, from simple filtering to deep packet inspection;</li>
+      <li>whether the firewall protects a <strong>device</strong>, a <strong>zone</strong>, or the <strong>entire organization</strong>;</li>
+      <li>whether the network is <strong>exposed to the internet</strong>, holds <strong>sensitive data</strong>, or has <strong>untrusted users and devices</strong>.</li>
+    </ul>
+    <p><strong>By level of filtering</strong></p>
+    <ul>
+      <li>A <strong>stateless</strong> firewall filters on fixed rules (addresses, ports, protocols) and doesn't track or log connections. It suits simple, low-risk segments.</li>
+      <li>A <strong>stateful</strong> firewall tracks active connections and can log suspicious traffic. It suits zones that need connection awareness and logging.</li>
+      <li>A <strong>next-generation firewall (NGFW)</strong> adds advanced features such as intrusion prevention and application-based filtering. It suits high-risk zones that need detailed inspection.</li>
+    </ul>
+    <p><strong>By placement</strong></p>
+    <ul>
+      <li>A <strong>perimeter firewall</strong> protects the boundary between internal and external networks. It is the first line of defense, handles high traffic volumes, and applies broad policies to everything coming in and going out.</li>
+      <li>An <strong>internal firewall</strong> sits inside the network to isolate sensitive devices or departments and prevent lateral movement. Internal firewalls can create a <strong>screened subnet</strong> (also called a DMZ): a lower-security zone for public-facing services, between the public network and internal resources.</li>
+      <li>A <strong>host-based firewall</strong> is software on an individual device. It adds security and customization and is typically used on endpoints that move between networks.</li>
+    </ul>
+  </div>
+
+  <h2>Debrief Questions</h2>
+  <p class="hint">Finish these in class if you have time. Otherwise they are due at the start of our next class.</p>
+  <p><strong>1.</strong> Explain the difference between a stateless, a stateful, and a next-generation firewall, and say where each would fit on the Invitational network.</p>
+  <textarea aria-label="Question 1"></textarea>
+  <p><strong>2.</strong> What does a perimeter firewall protect that an internal firewall does not, and the other way around?</p>
+  <textarea aria-label="Question 2"></textarea>
+  <p><strong>3.</strong> Why did the coaches' tablets need a host-based firewall, and what is a screened subnet used for?</p>
+  <textarea aria-label="Question 3"></textarea>
+
+  <h2>Vocabulary</h2>
+  <dl class="vocab">
+    <dt>Stateless firewall</dt><dd>Filters traffic using fixed rules and doesn't track or log connections.</dd>
+    <dt>Stateful firewall</dt><dd>Tracks active connections and can log suspicious traffic.</dd>
+    <dt>Next-generation firewall (NGFW)</dt><dd>Adds features like intrusion prevention and application-based filtering.</dd>
+    <dt>Perimeter firewall</dt><dd>Protects the boundary between internal and external networks.</dd>
+    <dt>Internal firewall</dt><dd>Placed inside the network to isolate sensitive devices or departments.</dd>
+    <dt>Screened subnet (DMZ)</dt><dd>A lower-security zone used to host public-facing services.</dd>
+    <dt>Host-based firewall</dt><dd>Firewall software installed on an individual device.</dd>
+  </dl>
+
+  <div class="actions noprint">
+    <button class="pdf" type="button" onclick="window.print()">📄 Download as PDF</button>
+    <span class="hint">In the print dialog, set <strong>Destination</strong> to <strong>Save as PDF</strong>, then save.</span>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+  var D={"L": [{"id": 1, "n": "Internet edge", "d": "Where the router meets the internet. All traffic in and out passes here."}, {"id": 2, "n": "Guest Wi-Fi to staff network", "d": "Between the guest Wi-Fi (120 spectator phones) and the staff network."}, {"id": 3, "n": "Servers zone", "d": "In front of the Tournament Server and the PlayerRoster file (names, grades, emails)."}, {"id": 4, "n": "Public web servers", "d": "The livestream and ticketing web servers that anyone on the internet can reach."}, {"id": 5, "n": "Roaming devices", "d": "Coaches' tablets and referees' laptops, which also connect to other networks between events."}, {"id": 6, "n": "Scoreboards and scanners", "d": "Simple, low-risk devices: scoreboard displays and ticket scanners."}], "O": [{"id": "n", "t": "No firewall", "c": 0}, {"id": "h", "t": "Host-based firewall (software on each device)", "c": 1}, {"id": "ps", "t": "Perimeter firewall, stateless (fixed rules only)", "c": 1}, {"id": "pf", "t": "Perimeter firewall, stateful (tracks connections, logs)", "c": 3}, {"id": "pn", "t": "Perimeter firewall, next-gen (deep inspection)", "c": 5}, {"id": "is", "t": "Internal firewall, stateless (fixed rules only)", "c": 1}, {"id": "if", "t": "Internal firewall, stateful (tracks connections, logs)", "c": 2}, {"id": "in", "t": "Internal firewall, next-gen (deep inspection)", "c": 4}], "R": {"1": {"pf": ["ok", "A perimeter firewall guards the boundary between your network and the internet, and stateful tracking watches connections and logs suspicious traffic."], "pn": ["ok", "Next-gen inspection at the front door is strong, but it costs the most. Check your budget."], "ps": ["part", "A perimeter firewall is the right place, but stateless fixed rules can't track connections or log suspicious traffic."], "is": ["no", "An internal firewall sits inside the network. The boundary with the internet needs a perimeter firewall."], "if": ["no", "An internal firewall sits inside the network. The boundary with the internet needs a perimeter firewall."], "in": ["no", "An internal firewall sits inside the network. The boundary with the internet needs a perimeter firewall."], "h": ["no", "Software on each device doesn't protect the whole network's edge."], "n": ["no", "No firewall at the internet edge leaves the whole network exposed."]}, "2": {"if": ["ok", "An internal firewall separates the two zones, and stateful tracking suits a zone full of untrusted users."], "in": ["part", "This works, but next-gen inspection is more than a guest segment needs."], "is": ["part", "Right place, but fixed rules alone can't track connections or log suspicious guest traffic."], "ps": ["no", "A perimeter firewall guards the outside edge. This traffic is inside the network."], "pf": ["no", "A perimeter firewall guards the outside edge. This traffic is inside the network."], "pn": ["no", "A perimeter firewall guards the outside edge. This traffic is inside the network."], "h": ["no", "You can't manage software firewalls on 120 guests' phones."], "n": ["no", "With no firewall, guests could move straight into the staff network."]}, "3": {"in": ["ok", "Sensitive student data in a high-risk zone calls for an internal firewall with deep inspection."], "if": ["part", "An internal firewall in the right place that tracks connections, but it lacks deep inspection for a zone with sensitive data."], "is": ["no", "Fixed rules alone are too thin for the zone that holds names, grades, and emails."], "h": ["part", "A host firewall adds a layer on each server, but it doesn't create a protected zone."], "ps": ["no", "A perimeter firewall guards the edge, not the sensitive zone inside."], "pf": ["no", "A perimeter firewall guards the edge, not the sensitive zone inside."], "pn": ["no", "A perimeter firewall guards the edge, not the sensitive zone inside."], "n": ["no", "Nothing protects the sensitive data from the rest of the network."]}, "4": {"if": ["ok", "An internal firewall creates a screened subnet (a DMZ): public-facing servers sit in a lower-security zone, apart from the internal network."], "in": ["ok", "This works and adds deep inspection, but it costs more than public web servers usually need."], "is": ["part", "Right idea, but no connection tracking or logging for servers the whole internet can reach."], "ps": ["part", "A perimeter firewall helps, but it doesn't separate public-facing servers from your internal network. A screened subnet needs an internal firewall."], "pf": ["part", "A perimeter firewall helps, but it doesn't separate public-facing servers from your internal network. A screened subnet needs an internal firewall."], "pn": ["part", "A perimeter firewall helps, but it doesn't separate public-facing servers from your internal network. A screened subnet needs an internal firewall."], "h": ["part", "A host firewall adds protection on each server but doesn't create a separate zone."], "n": ["no", "Public-facing servers with no firewall are exposed to the whole internet."]}, "5": {"h": ["ok", "Roaming devices need their own protection wherever they connect. A host-based firewall travels with the device."], "is": ["no", "An internal firewall protects a zone on your network. These devices also connect to networks you don't control."], "if": ["no", "An internal firewall protects a zone on your network. These devices also connect to networks you don't control."], "in": ["no", "An internal firewall protects a zone on your network. These devices also connect to networks you don't control."], "ps": ["no", "A perimeter firewall only protects devices behind it."], "pf": ["no", "A perimeter firewall only protects devices behind it."], "pn": ["no", "A perimeter firewall only protects devices behind it."], "n": ["no", "Without a firewall, these devices are unprotected on every network they join."]}, "6": {"is": ["ok", "Simple, low-risk devices only need basic filtering. Stateless is cheap and enough."], "if": ["part", "This works, but you pay for connection tracking that a low-risk zone doesn't need."], "in": ["part", "Next-gen inspection is far more than simple displays need."], "h": ["no", "Scoreboard displays and scanners can't realistically run firewall software."], "ps": ["no", "The edge firewall doesn't separate these devices from the rest of the network."], "pf": ["no", "The edge firewall doesn't separate these devices from the rest of the network."], "pn": ["no", "The edge firewall doesn't separate these devices from the rest of the network."], "n": ["no", "Even low-risk devices shouldn't sit on the network with no filtering."]}}}; var L=D.L,O=D.O,R=D.R;
+  function $(id){return document.getElementById(id);}
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!==undefined)e.textContent=x; return e;}
+  var pick={},applied=null,byId={}; O.forEach(function(o){byId[o.id]=o;});
+  var tb=$("planBody");
+  L.forEach(function(l){
+    var box=el("div","spot");
+    var hd=el("div","hd",l.id+". "+l.n); box.appendChild(hd); box.appendChild(el("div","dd",l.d));
+    var s=document.createElement("select"); s.setAttribute("aria-label","Firewall choice for spot "+l.id);
+    s.innerHTML='<option value="">Choose…</option>'+O.map(function(o){return '<option value="'+o.id+'">'+o.t+' ('+o.c+' pt'+(o.c===1?'':'s')+')</option>';}).join("");
+    s.addEventListener("change",function(){pick[l.id]=s.value;applied=null;clearRes();stats();render();});
+    box.appendChild(s);
+    var r=el("div","res"); r.id="res"+l.id; r.hidden=true; box.appendChild(r);
+    tb.appendChild(box);
+  });
+  function clearRes(){L.forEach(function(l){var c=$("res"+l.id);c.textContent="";c.className="res";c.hidden=true;});$("sumMsg").textContent="";}
+  function cost(){var t=0;L.forEach(function(l){if(pick[l.id]) t+=byId[pick[l.id]].c;});return t;}
+  function budget(){return parseInt($("budget").value,10);}
+  function stats(){var c=cost(),b=budget(),e=$("costStat");e.textContent="Cost so far: "+c+" of "+b+" points";e.className="stat"+(c>b?" warn":"");}
+  $("budget").addEventListener("change",function(){applied=null;clearRes();stats();render();});
+  $("applyBtn").addEventListener("click",function(){
+    var res={},ok=0,part=0,none=0;
+    L.forEach(function(l){
+      var id=pick[l.id],c=$("res"+l.id); c.hidden=false;
+      if(!id){res[l.id]={s:"none"};c.className="res bad";c.textContent="✘ Choose an option.";none++;return;}
+      var r=(R[l.id]||{})[id]||["no","This option doesn't fit this spot."]; res[l.id]={s:r[0],t:r[1]};
+      if(r[0]==="ok"){c.className="res ok";c.textContent="✔ "+r[1];ok++;}
+      else if(r[0]==="part"){c.className="res bad";c.textContent="⚠ "+r[1];part++;}
+      else {c.className="res bad";c.textContent="✘ "+r[1];}
+    });
+    applied={res:res,ok:ok,part:part,cost:cost(),budget:budget()};
+    $("sumMsg").textContent=ok+" of "+L.length+" spots are a good match"+(part?" ("+part+" with a drawback)":"")+". Cost "+applied.cost+" of "+applied.budget+" points"+(applied.cost>applied.budget?" (over budget).":".");
+    render();
+  });
+  $("resetBtn").addEventListener("click",function(){pick={};applied=null;tb.querySelectorAll("select").forEach(function(s){s.value="";});clearRes();stats();render();});
+  function render(){
+    var h=$("evidence"); h.innerHTML=""; var a=applied;
+    var p=el("p"); p.innerHTML='<span class="stat">Budget: '+budget()+' points</span><span class="stat'+(((a?a.cost:cost())>budget())?' warn':'')+'">Cost: '+(a?a.cost:cost())+' points</span><span class="stat">'+(a?('Good matches: '+a.ok+' of '+L.length+' ('+a.part+' with a drawback)'):'Not applied yet')+'</span>'; h.appendChild(p);
+    var t=el("table"); t.innerHTML="<thead><tr><th>#</th><th>Spot</th><th>My choice</th><th>Cost</th><th>Result</th></tr></thead>"; var tbd=el("tbody");
+    L.forEach(function(l){var id=pick[l.id]; var r=a&&a.res[l.id];
+      var cells=[String(l.id),l.n,id?byId[id].t:"(none)",id?String(byId[id].c):"-",(!a)?"not applied":(r.s==="ok"?"✔ good match":(r.s==="part"?"⚠ drawback":"✘ doesn't fit"))];
+      var tr=el("tr"); cells.forEach(function(x){tr.appendChild(el("td",null,x));}); tbd.appendChild(tr);});
+    t.appendChild(tbd); h.appendChild(t);
+  }
+  stats(); render();
+  window.__fw={pick:function(i,v){pick[i]=v;},R:R};
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function grow(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";}
+  document.querySelectorAll("input[type=text]").forEach(function(i){
+    if(i.id==="name"||i.id==="period"||i.closest(".router")) return;
+    var t=document.createElement("textarea");
+    t.rows=1; t.className="auto";
+    ["aria-label","style"].forEach(function(a){ if(i.hasAttribute(a)) t.setAttribute(a,i.getAttribute(a)); });
+    i.parentNode.replaceChild(t,i);
+  });
+  var areas=Array.prototype.slice.call(document.querySelectorAll("textarea"));
+  areas.forEach(function(t){
+    var d=document.createElement("div");
+    d.className="pc"; d.setAttribute("aria-hidden","true");
+    if(t.hasAttribute("style")) d.setAttribute("style",t.getAttribute("style"));
+    t.parentNode.insertBefore(d,t.nextSibling);
+    function sync(){d.textContent=t.value;}
+    t.addEventListener("input",function(){sync();if(t.className==="auto")grow(t);});
+    t._sync=sync; sync(); if(t.className==="auto") grow(t);
+  });
+  window.addEventListener("beforeprint",function(){areas.forEach(function(t){t._sync();});});
+  window.addEventListener("resize",function(){areas.forEach(function(t){if(t.className==="auto")grow(t);});});
+})();
+</script>
+</body>
+</html>
