@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-course="ap-networking">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U3L13 First Match Wins</title>
+<style>
+:root{--navy:#0B1F3A;--green:#8FC53E;--ink:#1d2733;--paper:#fff;--bg:#f4f6f9;--line:#cfd6df;--soft:#e9eef5;--ok:#1b7a3a;--bad:#b3261e;--warn:#9a6200;--okbg:#e6f4ea;--badbg:#fdeceb;--warnbg:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Calibri,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+a.back{display:inline-block;margin:6px 0 10px;color:var(--navy);font-weight:600;text-decoration:none}
+a.back:hover{text-decoration:underline}
+header.hero{background:var(--navy);color:#fff;border-radius:10px;padding:20px 22px;border-bottom:6px solid var(--green)}
+header.hero small{letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700}
+header.hero h1{margin:4px 0 6px;font:700 30px Cambria,Georgia,serif}
+header.hero p{margin:0;color:#dbe6f3}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
+.bar label{font-weight:600}
+.bar input{padding:6px 8px;border:1px solid var(--line);border-radius:5px;font:inherit}
+.bar button{margin-left:auto}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+section.card h2{margin:0 0 4px;font:700 22px Cambria,Georgia,serif;color:var(--navy)}
+.tag{display:inline-block;background:var(--green);color:var(--navy);font-weight:700;font-size:12px;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+.lead{color:#3b4a5c;margin:2px 0 10px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+td{border:1px solid var(--line);padding:5px 8px;vertical-align:middle}
+tr.pass td{background:var(--okbg)} tr.fail td{background:var(--badbg)} tr.neutral td{background:#fff}
+select,button,textarea{font:inherit}
+select{padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:#fff;max-width:100%}
+button{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:600}
+button:hover{background:#17345c}
+button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+button.mini{padding:2px 8px;font-size:14px}
+button.mini.alt{padding:1px 7px}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700}
+.chip.ok{background:var(--okbg);color:var(--ok)} .chip.bad{background:var(--badbg);color:var(--bad)} .chip.warn{background:var(--warnbg);color:var(--warn)}
+.permit{color:var(--ok);font-weight:700} .deny{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.note{background:var(--soft);border-left:5px solid var(--navy);padding:8px 12px;border-radius:4px;margin:10px 0}
+.concept{background:#f3f9e8;border-left:5px solid var(--green)}
+.scen{background:var(--soft);border-radius:8px;padding:10px 14px;margin:8px 0}
+.zones{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.zone{flex:1 1 150px;border:2px solid var(--navy);border-radius:8px;padding:6px 10px;background:#fff}
+.zone b{color:var(--navy)}
+textarea.ans{display:block;width:100%;min-height:64px;padding:8px;border:1px solid var(--line);border-radius:6px;resize:vertical;overflow:hidden}
+.pc{display:none}
+.checks li{margin:3px 0;list-style:none} .checks{padding-left:4px}
+.q{margin:12px 0 4px;font-weight:600}
+dl.vocab dt{font-weight:700;color:var(--navy);margin-top:8px} dl.vocab dd{margin:0 0 0 14px}
+footer{color:#5b6b7e;font-size:13px;text-align:center;margin:14px 0 30px}
+@media(max-width:700px){td,th{padding:4px}}
+@media print{
+ body{background:#fff;font-size:11pt} .wrap{max-width:none;padding:0}
+ .noprint,a.back,.bar button{display:none!important}
+ section.card{break-inside:auto;border:1px solid #999;margin:8px 0;padding:10px 12px}
+ header.hero{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr.pass td,tr.fail td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ textarea.ans{display:none!important}
+ .pc{display:block;white-space:pre-wrap;border:1px solid #999;border-radius:4px;padding:6px 8px;min-height:40px}
+ select{border:0;background:none;-webkit-appearance:none;appearance:none;padding:0}
+ table{font-size:10pt} tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../">← Back to AP Networking</a>
+
+<header class="hero">
+  <small>AP Networking · Unit 3 · Managing Many Connections · 3.5.C</small>
+  <h1>First Match Wins</h1>
+  <p>Bulldog Esports Invitational: the gym network has four zones and one firewall. Your rules decide who gets through.</p>
+</header>
+
+<div class="bar">
+  <label for="nm">Name</label><input id="nm" size="22">
+  <label for="pd">Period</label><input id="pd" size="6">
+  <button class="alt" onclick="window.print()">Download as PDF</button>
+</div>
+
+<section class="card">
+  <h2>The setup</h2>
+  <p class="lead">One firewall sits between four zones. Every packet that tries to cross it is checked against the rule list.</p>
+  <div class="zones">
+    <div class="zone"><b>Staff</b><br>Organizer laptops and the tournament desk</div>
+    <div class="zone"><b>Guest</b><br>Players and spectators on their own devices</div>
+    <div class="zone"><b>Servers</b><br>Bracket website, tournament app, admin access</div>
+    <div class="zone"><b>Internet</b><br>Everyone outside the gym</div>
+  </div>
+  <div class="note"><b>How a firewall reads its rules:</b> it starts at rule 1 and works down. The moment a rule matches the packet, it does what that rule says and stops reading. If no rule matches, the <b>default policy</b> decides. Today you will find out what that does to your plans.</div>
+</section>
+
+<!-- MISSION 1 -->
+<section class="card" id="m1">
+  <h2><span class="tag">MISSION 1</span>Predict before you test</h2>
+  <p class="lead">Here is a finished firewall. Do not run anything yet. For each packet, predict the outcome and which rule makes the decision. Use "default" if no rule matches.</p>
+  <table id="m1rules"><thead><tr><th>#</th><th>Action</th><th>From</th><th>To</th><th>Service</th></tr></thead><tbody></tbody></table>
+  <p><b>Default policy:</b> <span class="deny">Deny</span></p>
+  <table id="m1pred"><thead><tr><th>Packet</th><th>Your prediction</th><th>Deciding rule</th><th class="res">Actual</th></tr></thead><tbody></tbody></table>
+  <div class="row noprint"><button onclick="m1Reveal()">Reveal the real results</button><span id="m1score"></span></div>
+  <div class="q">Which result surprised you? Name the rule that explains it.</div>
+  <textarea class="ans" id="q1" placeholder="Type here"></textarea>
+</section>
+
+<!-- MISSION 2 -->
+<section class="card" id="m2">
+  <h2><span class="tag">MISSION 2</span>Same rules, different order</h2>
+  <p class="lead">These two rules are the entire firewall. Look at the results, press <b>Swap the order</b>, and look again.</p>
+  <table id="m2rules"><thead><tr><th>#</th><th>Action</th><th>From</th><th>To</th><th>Service</th></tr></thead><tbody></tbody></table>
+  <div class="row noprint"><button onclick="m2Swap()">Swap the order</button><span id="m2state" class="chip warn"></span></div>
+  <table id="m2res"><thead><tr><th>Packet</th><th>Result</th><th>Decided by</th></tr></thead><tbody></tbody></table>
+  <div class="q">Record what you saw. Which packet's result changed, and why did swapping two rules do that?</div>
+  <textarea class="ans" id="q2" placeholder="Type here"></textarea>
+</section>
+
+<!-- MISSION 3 -->
+<section class="card" id="m3">
+  <h2><span class="tag">MISSION 3</span>Build the Invitational firewall</h2>
+  <p class="lead">The gym firewall arrived with no rules and a default of <b>Permit</b>. Build a rule list that meets every goal in the test table. Staff run admin work, guests only need the internet, and the public needs the bracket website.</p>
+  <div class="note"><b>Rules of the build:</b> Use as few rules as you can (the checker allows up to 12). Put specific rules above general ones. Close the vulnerable ports (HTTP 80, Telnet 23, FTP 21) with rules you can see on the list, and keep the services we need (HTTPS 443, SSH 22, DNS 53).</div>
+
+  <div id="rb"></div>
+  <div class="row noprint">
+    <button onclick="addRule()">+ Add a rule</button>
+    <label>Default policy <select id="def" onchange="refresh()"><option>Permit</option><option>Deny</option></select></label>
+    <button class="alt" onclick="clearRules()">Start over</button>
+  </div>
+
+  <div class="row noprint"><button onclick="runTests()">Test my rules</button><button onclick="runChecks()">Check my rules</button><span id="m3score" class="chip warn">Not tested yet</span></div>
+  <table id="m3res"><thead><tr><th>Packet</th><th>Goal</th><th>Result</th><th>Rule</th><th></th></tr></thead><tbody></tbody></table>
+  <ul class="checks" id="checks"></ul>
+  <div class="q">Which one of your rules had to sit above another rule? Say which two and what would break if you swapped them.</div>
+  <textarea class="ans" id="q3" placeholder="Type here"></textarea>
+</section>
+
+<!-- MISSION 4 -->
+<section class="card" id="m4">
+  <h2><span class="tag">MISSION 4</span>Verify it</h2>
+  <p class="lead">A rule list that looks right is not proof. Test your firewall from Mission 3 the way a technician would with a ping: confirm the right traffic gets through and the wrong traffic does not. Log at least <b>two tests you expect to be permitted</b> and <b>two you expect to be blocked</b>.</p>
+  <div class="row noprint">
+    <label>From <select id="vf"></select></label>
+    <label>To <select id="vt"></select></label>
+    <label>Service <select id="vs"></select></label>
+    <label>I expect <select id="ve"><option>Permit</option><option>Deny</option></select></label>
+    <button onclick="vAdd()">Run test</button>
+    <button class="alt" onclick="vClear()">Clear log</button>
+  </div>
+  <table id="vlog"><thead><tr><th>#</th><th>Test</th><th>I expected</th><th>Firewall did</th><th>Rule</th><th>Match?</th></tr></thead><tbody></tbody></table>
+  <div id="vstat" class="chip warn">0 of 4 required tests logged</div>
+  <div class="q">One test came out different than you expected, or you can imagine one that would. What would it tell you about your rules?</div>
+  <textarea class="ans" id="q4" placeholder="Type here"></textarea>
+</section>
+
+<!-- EVIDENCE -->
+<section class="card" id="ev">
+  <h2>Your evidence</h2>
+  <p class="lead">This fills itself in as you work and prints with the page.</p>
+  <table id="evt"><tbody></tbody></table>
+  <b>Your final rule list (top to bottom)</b>
+  <table id="evrules"><thead><tr><th>#</th><th>Action</th><th>From</th><th>To</th><th>Service</th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- CONCEPT (after the activity) -->
+<section class="card" id="concept">
+  <h2>What you just did</h2>
+  <div class="note concept">
+    <p><b>A firewall is a list of rules, and the list is read in order.</b> Each rule says who the traffic is from, where it is going, what service it uses, and whether to <b>permit</b> or <b>deny</b> it. The first rule that matches decides the packet, and the firewall stops reading. Rules like this are called an <b>access control list (ACL)</b>.</p>
+    <p><b>Order is part of the rule.</b> A broad rule early in the list swallows everything below it that it also matches. That is why specific rules go above general ones, and why a rule that never matches anything is a warning sign.</p>
+    <p><b>Close what you do not need.</b> HTTP (80), Telnet (23), and FTP (21) send data without encryption. Their safe versions are HTTPS (443), SSH (22), and SFTP. Allow the services the segment needs and shut the rest.</p>
+    <p><b>Test it.</b> After writing rules, confirm the intended access works and the unauthorized access is blocked. A ping to another segment is one quick way to check.</p>
+  </div>
+  <h2 style="font-size:18px">Vocabulary</h2>
+  <dl class="vocab">
+    <dt>Access control list (ACL)</dt><dd>The ordered list of permit and deny rules a firewall checks.</dd>
+    <dt>First match</dt><dd>The first rule, top to bottom, whose criteria fit the packet. Its action is used.</dd>
+    <dt>Default policy</dt><dd>What happens to a packet that matches no rule.</dd>
+    <dt>Criteria</dt><dd>What a rule looks at: direction, address or zone, port or service.</dd>
+    <dt>Shadowed rule</dt><dd>A rule that can never fire because an earlier rule already catches everything it would match.</dd>
+  </dl>
+</section>
+
+<footer>AP Networking · Le Grand Union High School · Nothing you type on this page is saved or sent anywhere.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var ZONES=["Any","Staff","Guest","Servers","Internet"];
+var PROTO={"HTTPS (TCP 443)":"TCP","HTTP (TCP 80)":"TCP","Telnet (TCP 23)":"TCP","FTP (TCP 21)":"TCP","SSH (TCP 22)":"TCP","Tournament app (TCP 4433)":"TCP","DNS (UDP 53)":"UDP","Ping (ICMP)":"ICMP"};
+var PSVC=Object.keys(PROTO);
+var RSVC=["Any","Any TCP"].concat(PSVC);
+var HTTPS=PSVC[0],HTTP=PSVC[1],TEL=PSVC[2],FTP=PSVC[3],SSH=PSVC[4],APP=PSVC[5],DNS=PSVC[6],PING=PSVC[7];
+
+function matches(r,p){
+  if(!(r.from==="Any"||r.from===p.from))return false;
+  if(!(r.to==="Any"||r.to===p.to))return false;
+  return r.svc==="Any"||r.svc===p.svc||(r.svc==="Any TCP"&&PROTO[p.svc]==="TCP");
+}
+function evalPkt(rules,def,p){
+  for(var i=0;i<rules.length;i++){ if(matches(rules[i],p)) return {v:rules[i].act,rule:i+1}; }
+  return {v:def,rule:0};
+}
+function covers(a,b){
+  var f=a.from==="Any"||a.from===b.from, t=a.to==="Any"||a.to===b.to;
+  var s=a.svc==="Any"||a.svc===b.svc||(a.svc==="Any TCP"&&(b.svc==="Any TCP"||PROTO[b.svc]==="TCP"));
+  return f&&t&&s;
+}
+function shadowed(rules,j){ for(var i=0;i<j;i++){ if(covers(rules[i],rules[j])) return i+1; } return 0; }
+function $(id){return document.getElementById(id);}
+function el(tag,html,cls){var e=document.createElement(tag);if(html!=null)e.innerHTML=html;if(cls)e.className=cls;return e;}
+function pkt(from,to,svc){return {from:from,to:to,svc:svc};}
+function pdesc(p){return p.from+" → "+p.to+": "+p.svc;}
+function vcls(v){return v==="Permit"?"permit":"deny";}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function ruleRow(i,r){return "<td>"+(i+1)+"</td><td class='"+vcls(r.act)+"'>"+r.act+"</td><td>"+r.from+"</td><td>"+r.to+"</td><td>"+esc(r.svc)+"</td>";}
+function fillStatic(tbl,rules){var tb=tbl.querySelector("tbody");tb.innerHTML="";rules.forEach(function(r,i){var tr=el("tr",ruleRow(i,r));tb.appendChild(tr);});}
+
+/* ---------- Mission 1 ---------- */
+var M1R=[
+ {act:"Permit",from:"Staff",to:"Servers",svc:SSH},
+ {act:"Deny",from:"Any",to:"Servers",svc:"Any TCP"},
+ {act:"Permit",from:"Any",to:"Servers",svc:HTTPS},
+ {act:"Permit",from:"Any",to:"Internet",svc:"Any"}
+];
+var M1P=[pkt("Staff","Servers",SSH),pkt("Guest","Servers",SSH),pkt("Internet","Servers",HTTPS),pkt("Staff","Servers",PING),pkt("Guest","Internet",DNS)];
+var m1done=false,m1pts=0;
+function m1Build(){
+  fillStatic($("m1rules"),M1R);
+  var tb=$("m1pred").querySelector("tbody");tb.innerHTML="";
+  M1P.forEach(function(p,i){
+    var tr=el("tr");
+    tr.innerHTML="<td>"+esc(pdesc(p))+"</td><td><select id='m1v"+i+"'><option value=''>choose</option><option>Permit</option><option>Deny</option></select></td><td><select id='m1r"+i+"'><option value=''>choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>default</option></select></td><td class='res' id='m1a"+i+"'></td>";
+    tb.appendChild(tr);
+  });
+}
+window.m1Reveal=function(){
+  m1pts=0;
+  M1P.forEach(function(p,i){
+    var r=evalPkt(M1R,"Deny",p), pv=$("m1v"+i).value, pr=$("m1r"+i).value;
+    var rs=r.rule===0?"default":String(r.rule);
+    var ok=(pv===r.v&&pr===rs); if(ok)m1pts++;
+    var c=$("m1a"+i);
+    c.innerHTML="<span class='"+vcls(r.v)+"'>"+r.v+"</span> by "+(r.rule===0?"the default":"rule "+r.rule)+" "+(ok?"<span class='chip ok'>✓ matched</span>":"<span class='chip bad'>✗ not quite</span>");
+    c.parentNode.className=ok?"pass":"fail";
+  });
+  m1done=true;
+  $("m1score").innerHTML="<span class='chip "+(m1pts>=4?"ok":"warn")+"'>You predicted "+m1pts+" of 5 exactly</span>";
+  refresh();
+};
+
+/* ---------- Mission 2 ---------- */
+var m2swapped=false;
+var M2A=[{act:"Permit",from:"Any",to:"Servers",svc:SSH},{act:"Deny",from:"Any",to:"Servers",svc:"Any TCP"}];
+var M2P=[pkt("Internet","Servers",SSH),pkt("Staff","Servers",SSH),pkt("Internet","Servers",HTTPS)];
+function m2Render(){
+  var rules=m2swapped?[M2A[1],M2A[0]]:[M2A[0],M2A[1]];
+  fillStatic($("m2rules"),rules);
+  $("m2state").textContent=m2swapped?"Order B: Deny first":"Order A: Permit SSH first";
+  var tb=$("m2res").querySelector("tbody");tb.innerHTML="";
+  M2P.forEach(function(p){var r=evalPkt(rules,"Deny",p);
+    tb.appendChild(el("tr","<td>"+esc(pdesc(p))+"</td><td class='"+vcls(r.v)+"'>"+r.v+"</td><td>rule "+r.rule+"</td>"));});
+}
+window.m2Swap=function(){m2swapped=!m2swapped;m2Render();refresh();};
+
+/* ---------- Mission 3 ---------- */
+var GOALS=[
+ [pkt("Guest","Internet",HTTPS),"Permit","Guests stream the matches"],
+ [pkt("Guest","Internet",DNS),"Permit","Guests look up names"],
+ [pkt("Staff","Internet",HTTPS),"Permit","Staff browse"],
+ [pkt("Guest","Servers",HTTPS),"Deny","Guests never reach the servers"],
+ [pkt("Guest","Servers",PING),"Deny","Guests cannot even ping the servers"],
+ [pkt("Guest","Staff",HTTPS),"Deny","Guests stay out of Staff"],
+ [pkt("Staff","Servers",SSH),"Permit","Staff run admin work"],
+ [pkt("Staff","Servers",APP),"Permit","Staff use the tournament app"],
+ [pkt("Staff","Servers",PING),"Permit","Staff can verify with ping"],
+ [pkt("Internet","Servers",HTTPS),"Permit","Public sees the bracket website"],
+ [pkt("Internet","Servers",HTTP),"Deny","Close unencrypted web"],
+ [pkt("Internet","Servers",TEL),"Deny","Close Telnet"],
+ [pkt("Internet","Servers",FTP),"Deny","Close FTP"],
+ [pkt("Internet","Servers",SSH),"Deny","Only Staff may use SSH"]
+];
+var rules=[];
+function opts(list,sel){return list.map(function(o){return "<option"+(o===sel?" selected":"")+">"+esc(o)+"</option>";}).join("");}
+function renderRules(){
+  var h="<table><thead><tr><th>#</th><th>Action</th><th>From</th><th>To</th><th>Service</th><th class='noprint'>Move</th><th>Status</th></tr></thead><tbody>";
+  if(!rules.length)h+="<tr><td colspan='7'><i>No rules yet. Every packet gets the default policy.</i></td></tr>";
+  rules.forEach(function(r,i){
+    var sh=shadowed(rules,i);
+    h+="<tr><td>"+(i+1)+"</td>"+
+     "<td><select data-i='"+i+"' data-k='act'>"+opts(["Permit","Deny"],r.act)+"</select></td>"+
+     "<td><select data-i='"+i+"' data-k='from'>"+opts(ZONES,r.from)+"</select></td>"+
+     "<td><select data-i='"+i+"' data-k='to'>"+opts(ZONES,r.to)+"</select></td>"+
+     "<td><select data-i='"+i+"' data-k='svc'>"+opts(RSVC,r.svc)+"</select></td>"+
+     "<td class='noprint'><button class='mini alt' data-mv='"+i+"' data-d='-1' title='Move up'>▲</button> <button class='mini alt' data-mv='"+i+"' data-d='1' title='Move down'>▼</button> <button class='mini alt' data-del='"+i+"' title='Delete'>✕</button></td>"+
+     "<td>"+(sh?"<span class='chip warn'>⚠ never used (rule "+sh+" catches it first)</span>":"")+"</td></tr>";
+  });
+  $("rb").innerHTML=h+"</tbody></table>";
+}
+$("rb").addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.k){rules[+t.dataset.i][t.dataset.k]=t.value;refresh();}});
+$("rb").addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.del!==undefined){rules.splice(+t.dataset.del,1);refresh();}
+  else if(t.dataset.mv!==undefined){var i=+t.dataset.mv,j=i+(+t.dataset.d);if(j>=0&&j<rules.length){var x=rules[i];rules[i]=rules[j];rules[j]=x;refresh();}}
+});
+window.addRule=function(){rules.push({act:"Permit",from:"Any",to:"Any",svc:"Any"});refresh();};
+window.clearRules=function(){rules=[];$("def").value="Permit";tested=false;checked=false;$("checks").innerHTML="";refresh();};
+var tested=false,checked=false,goalsMet=0,checkRes=[];
+function defPol(){return $("def").value;}
+function hasExplicitDeny(svc){
+  return rules.some(function(r){return r.act==="Deny"&&(r.from==="Internet"||r.from==="Any")&&(r.to==="Servers"||r.to==="Any")&&r.svc===svc;});
+}
+function computeChecks(){
+  var allMet=GOALS.every(function(g){return evalPkt(rules,defPol(),g[0]).v===g[1];});
+  var anyAny=rules.some(function(r){return r.act==="Permit"&&r.from==="Any"&&r.to==="Any"&&r.svc==="Any";});
+  var unused=0;rules.forEach(function(r,i){if(shadowed(rules,i))unused++;});
+  return [
+   {ok:allMet,t:"Every test packet gets the outcome the goal asks for"},
+   {ok:defPol()==="Deny",t:"Default policy is Deny, so anything you forgot is blocked"},
+   {ok:hasExplicitDeny(HTTP)&&hasExplicitDeny(TEL)&&hasExplicitDeny(FTP),t:"HTTP (80), Telnet (23), and FTP (21) each have a visible Deny rule from the Internet"},
+   {ok:!anyAny,t:"No \"Permit Any to Any, Any service\" rule"},
+   {ok:unused===0&&rules.length>0,t:"No rule is shadowed (every rule can actually fire)"},
+   {ok:rules.length>0&&rules.length<=12,t:"12 rules or fewer"}
+  ];
+}
+/* ---------- Mission 4 ---------- */
+var vrows=[];
+function vInit(){
+  var z=ZONES.slice(1);
+  $("vf").innerHTML=opts(z,"Staff");$("vt").innerHTML=opts(z,"Servers");$("vs").innerHTML=opts(PSVC,PING);
+}
+window.vAdd=function(){
+  var p=pkt($("vf").value,$("vt").value,$("vs").value),e=$("ve").value,r=evalPkt(rules,defPol(),p);
+  vrows.push({p:p,e:e,v:r.v,rule:r.rule});if(vrows.length>10)vrows.shift();vRender();refresh();
+};
+window.vClear=function(){vrows=[];vRender();refresh();};
+function vCounts(){
+  var pe=0,de=0;vrows.forEach(function(x){if(x.e==="Permit")pe++;else de++;});
+  return {pe:pe,de:de,ok:pe>=2&&de>=2};
+}
+function vRender(){
+  var tb=$("vlog").querySelector("tbody");tb.innerHTML="";
+  vrows.forEach(function(x,i){var m=x.e===x.v;
+    tb.appendChild(el("tr","<td>"+(i+1)+"</td><td>"+esc(pdesc(x.p))+"</td><td class='"+vcls(x.e)+"'>"+x.e+"</td><td class='"+vcls(x.v)+"'>"+x.v+"</td><td>"+(x.rule===0?"default":"rule "+x.rule)+"</td><td>"+(m?"<span class='chip ok'>✓ match</span>":"<span class='chip bad'>✗ MISMATCH</span>")+"</td>")).className=m?"pass":"fail";
+  });
+  var c=vCounts(),s=$("vstat");s.className="chip "+(c.ok?"ok":"warn");
+  s.textContent=c.ok?"Required tests logged ("+c.pe+" permit, "+c.de+" deny)":"Logged "+c.pe+" permit and "+c.de+" deny tests. Need at least 2 of each.";
+}
+
+/* ---------- Evidence ---------- */
+function renderEvidence(){
+  var c=checks2();
+  var rowsH=[
+   ["Mission 1 predictions exactly right",m1done?m1pts+" of 5":"not revealed yet"],
+   ["Mission 2 order experiment",m2swapped?"Swapped at least once":"Press Swap the order"],
+   ["Mission 3 goals met",tested?goalsMet+" of "+GOALS.length:"not tested yet"],
+   ["Mission 3 checks passed",checked?c.pass+" of "+c.total:"not checked yet"],
+   ["Mission 3 default policy",defPol()],
+   ["Mission 4 tests logged",vrows.length+" ("+vCounts().pe+" permit, "+vCounts().de+" deny); mismatches: "+vrows.filter(function(x){return x.e!==x.v;}).length]
+  ];
+  $("evt").querySelector("tbody").innerHTML=rowsH.map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td></tr>";}).join("");
+  var tb=$("evrules").querySelector("tbody");tb.innerHTML="";
+  if(!rules.length)tb.appendChild(el("tr","<td colspan='5'><i>No rules built yet.</i></td>"));
+  rules.forEach(function(r,i){tb.appendChild(el("tr",ruleRow(i,r)));});
+}
+function checks2(){var cr=computeChecks(),p=0;cr.forEach(function(x){if(x.ok)p++;});return {pass:p,total:cr.length};}
+
+/* ---------- Print-proof answers ---------- */
+function sync(ta){
+  ta.style.height="auto";ta.style.height=Math.max(64,ta.scrollHeight)+"px";
+  if(ta._pc)ta._pc.textContent=ta.value||" ";
+}
+function pcSetup(){
+  document.querySelectorAll("textarea.ans").forEach(function(ta){
+    var pc=el("div",null,"pc");ta.parentNode.insertBefore(pc,ta.nextSibling);ta._pc=pc;
+    ta.addEventListener("input",function(){sync(ta);});sync(ta);
+  });
+  var st=document.createElement("style");
+  st.textContent="@media print{.bar input{border:0;border-bottom:1px solid #000;border-radius:0}}";document.head.appendChild(st);
+}
+window.addEventListener("beforeprint",function(){document.querySelectorAll("textarea.ans").forEach(sync);});
+
+function refresh(){
+  renderRules();
+  if(tested){window.runTests();return;}
+  renderEvidence();
+}
+window.runTests=function(){
+  tested=true;
+  goalsMet=0;
+  var tb=$("m3res").querySelector("tbody");tb.innerHTML="";
+  GOALS.forEach(function(g){
+    var r=evalPkt(rules,defPol(),g[0]),ok=r.v===g[1];if(ok)goalsMet++;
+    var tr=el("tr","<td>"+esc(pdesc(g[0]))+"<br><small>"+g[2]+"</small></td><td class='"+vcls(g[1])+"'>"+g[1]+"</td><td class='"+vcls(r.v)+"'>"+r.v+"</td><td>"+(r.rule===0?"default":"rule "+r.rule)+"</td><td>"+(ok?"<span class='chip ok'>✓</span>":"<span class='chip bad'>✗</span>")+"</td>");
+    tr.className=ok?"pass":"fail";tb.appendChild(tr);
+  });
+  var s=$("m3score");s.className="chip "+(goalsMet===GOALS.length?"ok":"warn");s.textContent=goalsMet+" of "+GOALS.length+" goals met";
+  if(checked){checkRes=computeChecks();$("checks").innerHTML=checkRes.map(function(c){return "<li>"+(c.ok?"<span class='chip ok'>✓ pass</span>":"<span class='chip bad'>✗ not yet</span>")+" "+c.t+"</li>";}).join("");}
+  renderRules();renderEvidence();
+};
+window.runChecks=function(){
+  checked=true;checkRes=computeChecks();
+  $("checks").innerHTML=checkRes.map(function(c){return "<li>"+(c.ok?"<span class='chip ok'>✓ pass</span>":"<span class='chip bad'>✗ not yet</span>")+" "+c.t+"</li>";}).join("");
+  renderEvidence();
+};
+
+/* test hook for the teacher (not shown to students) */
+window.__fw={evalPkt:evalPkt,setRules:function(r,d){rules=r;$("def").value=d;refresh();},GOALS:GOALS,computeChecks:computeChecks,M1R:M1R,M1P:M1P,shadowed:function(){return rules.map(function(_,i){return shadowed(rules,i);});}};
+
+m1Build();m2Render();vInit();vRender();pcSetup();refresh();
+})();
+</script>
+</body>
+</html>
