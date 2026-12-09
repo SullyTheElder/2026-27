@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blow Off Some Steam</title>
+<style>
+  /* Generic / neutral site theme: Le Grand HS Kelly Green + Gold.
+     Swap the two brand hex values below once the official colors are confirmed. */
+  :root {
+    --brand: #1f8a3b;        /* Kelly green (placeholder) */
+    --brand-dark: #14612a;
+    --accent: #f2b705;       /* Gold (placeholder) */
+    --bg: #f6f8f6;
+    --surface: #ffffff;
+    --text: #1c2420;
+    --muted: #55625a;
+    --border: #d9e1db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1511;
+      --surface: #18201a;
+      --text: #e8efe9;
+      --muted: #a2b0a6;
+      --border: #2b362e;
+      --brand: #3fb35c;
+      --brand-dark: #2c8c45;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  header {
+    background: var(--brand);
+    border-bottom: 4px solid var(--accent);
+    color: #fff;
+  }
+  .bar {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .bar strong { font-size: 1.05rem; letter-spacing: 0.01em; }
+  .bar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.45);
+  }
+  .bar a:hover { background: rgba(255,255,255,0.15); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.8rem, 4vw + 1rem, 2.6rem);
+    line-height: 1.15;
+  }
+  .lead {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 60ch;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--brand);
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .panel h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .panel p { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
+
+  .badge-link {
+    display: inline-block;
+    border-radius: 8px;
+    line-height: 0;
+  }
+  .badge-link img { display: block; max-width: 100%; height: auto; }
+  .fallback { margin: 14px 0 0; font-size: 0.95rem; }
+  .fallback a { color: var(--brand-dark); font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .fallback a { color: var(--brand); } }
+
+  .rules { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  .rules li { margin: 4px 0; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <strong>Class Resources</strong>
+    <a href="index.html">Back to main site</a>
+  </div>
+</header>
+
+<main>
+  <h1>Blow off some steam</h1>
+  <p class="lead">Rough week? Take a couple of minutes, wreck a website, then get back to it.</p>
+
+  <section class="panel" aria-labelledby="game-heading">
+    <h2 id="game-heading">Destroy this website</h2>
+    <p>Click the badge to open the game in a new tab. It loads a copy of our site in your browser and lets you blow it up. The real site is never changed.</p>
+
+    <a class="badge-link"
+       href="https://destroy.spritefusion.com/?from=badge&amp;url=https%3A%2F%2Fwhatwasithinking.us%2F"
+       target="_blank" rel="noopener noreferrer">
+      <img src="https://destroy.spritefusion.com/badge.svg"
+           alt="Destroy this website"
+           width="180" height="40">
+    </a>
+
+    <p class="fallback">Badge not showing? <a href="https://destroy.spritefusion.com/?from=badge&amp;url=https%3A%2F%2Fwhatwasithinking.us%2F" target="_blank" rel="noopener noreferrer">Open the game directly</a>.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Ground rules</h2>
+    <ul class="rules">
+      <li>Keep the sound off or use headphones.</li>
+      <li>Do it on break time or after your work is done.</li>
+      <li>When the timer's up, close the tab and come back to class.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Take a breather, then get back to it.</footer>
+
+</body>
+</html>
