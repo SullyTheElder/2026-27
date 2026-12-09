@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finish Your Game: Parts 4 and 5 — Unit 4</title>
+<title>Finish Your Game: Phase 5 — Unit 4</title>
 <style>
 :root{--navy:#0F2238;--navy2:#1B3553;--teal:#14907F;--teal-d:#0C6B5E;--mint:#CDEFE4;--amber:#F2B134;--amber-d:#A86F08;--coral:#E8604C;--coral-l:#FCE4DF;--bg:#EEF3F7;--line:#C9D5E0;--sub:#475C72;--ok:#0C6B5E}
 *{box-sizing:border-box}
@@ -117,7 +117,7 @@ label.f select{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;bord
 </head>
 <body data-lang="en">
 <header class="on-dark">
-  <div class="ttl"><h1>Finish Your Game</h1><div class="sub"><span class="bi inline"><span class="en">Unit 4 · Parts 4 and 5</span><span class="es">Unidad 4 · Partes 4 y 5</span></span></div></div>
+  <div class="ttl"><h1>Finish Your Game</h1><div class="sub"><span class="bi inline"><span class="en">Unit 4 · Phase 5</span><span class="es">Unidad 4 · Fase 5</span></span></div></div>
   <div class="langtog" role="group" aria-label="Main language / Idioma principal">
     <button type="button" data-act="lang" data-l="en" aria-pressed="true">EN</button>
     <button type="button" data-act="lang" data-l="es" aria-pressed="false">ES</button>
@@ -247,42 +247,42 @@ const SRCB={}; SRC.forEach(s=>SRCB[s[0]]=s);
 const TB={}; TOOLS.forEach(t=>TB[t[0]]=t);
 const WTOPTS=[['person','In person with my teacher','En persona con mi maestro'],['live','Live on a video call','En vivo por videollamada'],['recorded','A recording, plus a follow-up question','Una grabación, más una pregunta de seguimiento'],['written','Written answers (last resort)','Respuestas por escrito (último recurso)'],['unsure','I am not sure yet. I will ask my teacher.','Todavía no sé. Le preguntaré a mi maestro.']];
 const WB={}; WTOPTS.forEach(t=>WB[t[0]]=t);
-const PREP=[['a','Explain your game\'s algorithm in your own words. Where is the decision, the repeat, and the end?','Explica el algoritmo de tu juego con tus propias palabras. ¿Dónde están la decisión, la repetición y el final?'],['b','Pick one bug you found. How did you find it, and what did you change?','Elige un error que encontraste. ¿Cómo lo encontraste y qué cambiaste?'],['c','Pick one prompt (or change) that worked well. Why did it work?','Elige una instrucción (o cambio) que funcionó bien. ¿Por qué funcionó?'],['d','What is one thing the AI got wrong, or one thing you caught that it missed?','¿Qué es una cosa que la IA hizo mal, o una cosa que tú detectaste y ella no?']];
+const PREP=[
+['a','Explain your game\'s algorithm in your own words. Where is the decision, where is the repeat, and how does it end?','Explica el algoritmo de tu juego con tus propias palabras. ¿Dónde está la decisión, dónde está la repetición y cómo termina?',40],
+['b','Pick one bug you found. How did you find it, and what did you change to fix it?','Elige un error que encontraste. ¿Cómo lo encontraste y qué cambiaste para arreglarlo?',40],
+['c','Pick one prompt (or change) that worked well. Why did it work?','Elige una instrucción (o cambio) que funcionó bien. ¿Por qué funcionó?',40],
+['d','What is one thing the AI got wrong, or one thing you caught that it missed?','¿Qué es una cosa que la IA hizo mal, o una cosa que tú detectaste y ella no?',40],
+['e','Give one real example from your game. Pick a specific situation (for example: "the player guesses 50 when the secret number is 30") and walk through, step by step, exactly what your game does.','Da un ejemplo real de tu juego. Elige una situación específica (por ejemplo: "el jugador adivina 50 cuando el número secreto es 30") y explica, paso a paso, exactamente qué hace tu juego.',60],
+['f','Rule change: pick ONE rule from your game and change it to something different. What would happen in your game? Which of your tests would now fail? What would you ask the AI (or change yourself) to make it work again?','Cambio de regla: elige UNA regla de tu juego y cámbiala por otra distinta. ¿Qué pasaría en tu juego? ¿Cuáles de tus pruebas fallarían ahora? ¿Qué le pedirías a la IA (o qué cambiarías tú) para que funcione otra vez?',60],
+['g','Copy one real prompt you gave the AI while building (from your chat) and say what it changed in your game.','Copia una instrucción real que le diste a la IA al construir (de tu chat) y di qué cambió en tu juego.',30]];
 const TROUBLE=[['The game will not publish','Ask in the same chat: "Please simplify this game and reduce oversized parts so it can publish." If it still will not publish, ask it to split the game into two smaller pages.','El juego no se publica','Pide en el mismo chat: "Please simplify this game and reduce oversized parts so it can publish." Si aún no se publica, pídele que divida el juego en dos páginas más pequeñas.'],['The preview is blank or the game will not start','Ask: "The game does not start. Please find the problem and fix it, and keep everything else the same." If it is still broken, open an earlier version in the chat sidebar and continue from there.','La vista previa está en blanco o el juego no empieza','Pide: "The game does not start. Please find the problem and fix it, and keep everything else the same." Si sigue roto, abre una versión anterior en la barra lateral del chat y continúa desde ahí.'],['The AI changed things you did not ask for','Go back to the earlier version that worked. Then ask for one small change and add: "Keep everything else exactly the same."','La IA cambió cosas que no pediste','Vuelve a la versión anterior que funcionaba. Luego pide un cambio pequeño y agrega: "Keep everything else exactly the same."'],['You want to read the code','Turn on Show code in the Canva Code chat. You can read it and copy it, but you cannot edit it there. Use your plain-language notes from AI as the Coder.','Quieres leer el código','Activa Show code en el chat de Canva Code. Puedes leerlo y copiarlo, pero no editarlo ahí. Usa las notas en lenguaje sencillo de IA como programadora.'],['You ran out of AI uses','Canva limits how much AI you can use. Tell your teacher. Keep testing by hand, and write down the exact prompts you would send next.','Se te acabaron los usos de IA','Canva limita cuánta IA puedes usar. Avísale a tu maestro. Sigue probando a mano y escribe las instrucciones exactas que enviarías después.'],['Canva Code is missing or blocked','Tell your teacher right away. You can switch to the paper prototype path and keep using this log.','Canva Code no aparece o está bloqueado','Avísale a tu maestro de inmediato. Puedes pasar a la ruta de prototipo de papel y seguir usando este registro.'],['You deleted the Canva Code chat','Do not delete it. Deleting the chat takes your published game down for good, and only you can see the chat. Keep it until the project is graded.','Borraste el chat de Canva Code','No lo borres. Borrar el chat elimina tu juego publicado para siempre, y solo tú puedes ver el chat. Guárdalo hasta que se califique el proyecto.']];
 
-function fresh(){return {v:1,name:'',period:'',lang:'en',view:'start',game:'',tool:'canva',link:'',tested:false,chat:false,src:'',diff:'',
-  plays:[],polish:{changed:'',readme:''},prep:{a:'',b:'',c:'',d:''},fin:{reflect:'',aiuse:'',honest:false},wt:'',cp:{p4:false,p5:false},imported:false};}
+function fresh(){return {v:2,name:'',period:'',lang:'en',view:'start',game:'',tool:'canva',link:'',chat:false,src:'',diff:'',
+  prep:{a:'',b:'',c:'',d:'',e:'',f:'',g:''},fin:{reflect:'',aiuse:'',honest:false},cp:{p5:false},imported:false};}
 let S;
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)); if(o&&o.v===1&&o.polish&&o.fin&&o.prep) return o;}catch(e){} return fresh();}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)); if(o&&o.v===2&&o.fin&&o.prep) return o;}catch(e){} return fresh();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function importOld(){ /* best effort: only works when this page is opened from the same place as the old build log */
   try{ const o=JSON.parse(localStorage.getItem(OLDKEY)); if(!o||o.v!==2) return false;
-    if(S.name||S.game||S.plays.length) return false;
+    if(S.name||S.game) return false;
     S.name=o.name||''; S.period=o.period||''; S.game=(o.spec&&o.spec.game)||''; S.tool=(o.p2&&o.p2.tool)||'canva';
-    S.link=(o.fin&&o.fin.lives)||(o.pub&&o.pub.link)||(o.p2&&o.p2.lives)||''; S.tested=!!(o.pub&&o.pub.tested); S.chat=!!(o.fin&&o.fin.chat);
+    S.link=(o.fin&&o.fin.lives)||(o.pub&&o.pub.link)||(o.p2&&o.p2.lives)||''; S.chat=!!(o.fin&&o.fin.chat);
     S.src=(o.spec&&o.spec.src)||''; S.diff=(o.spec&&o.spec.diff)||'';
-    S.plays=(o.plays||[]).map(p=>({who:p.who||'',happened:p.happened||'',confused:p.confused||'',change:p.change||''}));
-    if(o.polish) S.polish={changed:o.polish.changed||'',readme:o.polish.readme||''};
-    if(o.prep) S.prep={a:o.prep.a||'',b:o.prep.b||'',c:o.prep.c||'',d:o.prep.d||''};
+    if(o.prep) ['a','b','c','d'].forEach(k=>{S.prep[k]=o.prep[k]||'';});
     if(o.fin) S.fin={reflect:o.fin.reflect||'',aiuse:o.fin.aiuse||'',honest:!!o.fin.honest};
     S.imported=true; return true;
   }catch(e){} return false;
 }
 function baseNeeds(m,need){ need(len(S.name)>=2,'Your name','Tu nombre'); need(len(S.game)>=3,'Your game name','El nombre de tu juego'); }
-function p4Needs(){ const m=[]; const need=(ok,en,es)=>{ if(!ok) m.push([en,es]); }; baseNeeds(m,need);
-  if(S.tool==='canva'){ need(isLink(S.link),'Your published link (starts with https://)','Tu enlace publicado (empieza con https://)'); need(S.tested,'The check that you tested the link in a private window','La casilla de que probaste el enlace en una ventana privada'); } else need(len(S.link)>=5,'Where your game lives','Dónde está tu juego');
-  const pl=S.plays.filter(p=>len(p.who)>=2&&len(p.happened)>=20&&len(p.confused)>=10&&len(p.change)>=15); need(pl.length>=3,`3 complete playtests (you have ${pl.length})`,`3 pruebas de juego completas (tienes ${pl.length})`);
-  need(len(S.polish.changed)>=20,'What you changed to make it yours (20+ letters)','Qué cambiaste para hacerlo tuyo (20+ letras)'); need(len(S.polish.readme)>=60,'How to play, in your own words (60+ letters)','Cómo se juega, con tus palabras (60+ letras)');
-  return m; }
 function p5Needs(){ const m=[]; const need=(ok,en,es)=>{ if(!ok) m.push([en,es]); }; baseNeeds(m,need);
-  PREP.forEach(p=>need(len(S.prep[p[0]])>=30,'Walk-through note '+p[0].toUpperCase()+' (30+ letters)','Nota de la presentación '+p[0].toUpperCase()+' (30+ letras)'));
+  PREP.forEach(p=>need(len(S.prep[p[0]])>=p[3],'Answer '+p[0].toUpperCase()+' ('+p[3]+'+ letters)','Respuesta '+p[0].toUpperCase()+' ('+p[3]+'+ letras)'));
   if(S.tool==='canva'){ need(isLink(S.link),'The link to your finished game (starts with https://)','El enlace a tu juego terminado (empieza con https://)'); need(S.chat,'The check that your Canva Code chat is still saved','La casilla de que tu chat de Canva Code sigue guardado'); } else need(len(S.link)>=5,'Where your finished game lives','Dónde está tu juego terminado');
   need(len(S.fin.reflect)>=30,'Final reflection (30+ letters)','Reflexión final (30+ letras)'); need(len(S.fin.aiuse)>=20,'Your AI-use statement (20+ letters)','Tu declaración de uso de IA (20+ letras)'); need(!!S.fin.honest,'The honesty checkbox','La casilla de honestidad');
   return m; }
-const NEEDS={p4:p4Needs,p5:p5Needs}; const done=k=>NEEDS[k]().length===0;
+const NEEDS={p5:p5Needs}; const done=k=>NEEDS[k]().length===0;
 
-const TABS=[['start',B('Start here','Empieza aquí')],['p4',B('Part 4 Playtest and polish','Parte 4 Jugar y pulir')],['p5',B('Part 5 Defend and finish','Parte 5 Defender y terminar')],['help',B('Help','Ayuda')]];
-function tabs(){return `<ol class="stepper">${TABS.map(t=>{const k=t[0]; const cls=S.view===k?'now':((k==='p4'||k==='p5')&&done(k)?'done':''); return `<li class="${cls}" style="cursor:pointer" data-act="goto" data-v="${k}" ${S.view===k?'aria-current="step"':''}>${t[1]}</li>`;}).join('')}</ol>`;}
+const TABS=[['start',B('Start here','Empieza aquí')],['p5',B('Phase 5 Explain and finish','Fase 5 Explicar y terminar')],['help',B('Help','Ayuda')]];
+function tabs(){return `<ol class="stepper">${TABS.map(t=>{const k=t[0]; const cls=S.view===k?'now':(k==='p5'&&done(k)?'done':''); return `<li class="${cls}" style="cursor:pointer" data-act="goto" data-v="${k}" ${S.view===k?'aria-current="step"':''}>${t[1]}</li>`;}).join('')}</ol>`;}
 function get(path){return path.split('.').reduce((o,k)=>o&&o[k],S);}
 function setp(path,v){const ks=path.split('.'); let o=S; for(let i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=v;}
 function ta(path,label,h){return `<label class="f">${label}<textarea data-p="${path}" style="min-height:${h||70}px">${esc(get(path))}</textarea></label>`;}
@@ -290,7 +290,7 @@ function inp(path,label,max){return `<label class="f">${label}<input type="text"
 function sel(path,label,opts){return `<label class="f">${label}<select data-p="${path}"><option value="">${esc('Pick one / Elige uno')}</option>${opts.map(o=>`<option value="${o[0]}" ${get(path)===o[0]?'selected':''}>${esc(o[1])} / ${esc(o[2])}</option>`).join('')}</select></label>`;}
 function help(title,inner,open){return `<details class="help" ${open?'open':''}><summary>${title}</summary>${inner}</details>`;}
 function todoBox(k){const m=NEEDS[k](); return m.length?`<div class="msg warn"><strong>${B('Still needed:','Todavía falta:','inline')}</strong><ul class="todo">${m.map(x=>`<li>${B(esc(x[0]),esc(x[1]))}</li>`).join('')}</ul></div>`:`<div class="msg good">${B('This part is complete.','Esta parte está completa.')}</div>`;}
-const TITLE={p4:['Checkpoint 2 (Part 4)','Punto de control 2 (Parte 4)'],p5:['Final (Part 5)','Entrega final (Parte 5)']};
+const TITLE={p5:['Phase 5 (Explain and finish)','Fase 5 (Explicar y terminar)']};
 function dlCard(k){
   if(!done(k)) return '';
   return `<section class="card"><h2>${B(TITLE[k][0],TITLE[k][1])}</h2><p>${B('Download the PDF and upload it to the matching Canvas assignment (File Upload). Your teacher may ask you to submit your game link too.','Descarga el PDF y súbelo a la tarea de Canvas que corresponde (Subir archivo). Tu maestro puede pedirte también el enlace de tu juego.')}</p>
@@ -298,49 +298,32 @@ function dlCard(k){
   <details style="margin-top:12px"><summary style="cursor:pointer">${B('Trouble downloading? Copy as text instead','¿Problemas para descargar? Copia como texto')}</summary><textarea class="sumbox" readonly aria-label="Summary" style="margin-top:8px">${esc(summary(k))}</textarea></details></section>`;
 }
 function viewStart(){return `${tabs()}
-  <section class="hero on-dark"><h2>${B('Finish your game: Parts 4 and 5','Termina tu juego: Partes 4 y 5')}</h2>
-   <p class="lead">${B('This page is only for the last two parts of the Code a Game with AI project: playtesting and polishing, then getting ready to explain your game. You do not need your earlier build log open. Everything is due Tuesday 12/15 at midnight.','Esta página es solo para las dos últimas partes del proyecto Programa un juego con IA: probar y pulir, y luego prepararte para explicar tu juego. No necesitas tener abierto tu registro anterior. Todo se entrega el viernes 12/15 a medianoche.')}</p>
-   <div class="how"><div><span class="n">4</span>${B('Publish your game, let three people play it, and make it yours.','Publica tu juego, deja que tres personas lo jueguen y hazlo tuyo.')}</div><div><span class="n">5</span>${B('Prepare to explain your game, write your reflection and AI-use statement, and plan your walk-through.','Prepárate para explicar tu juego, escribe tu reflexión y tu declaración de uso de IA, y planea tu presentación.')}</div></div></section>
+  <section class="hero on-dark"><h2>${B('Finish your game: Phase 5','Termina tu juego: Fase 5')}</h2>
+   <p class="lead">${B('Use this page after you finish Phases 1 to 4 in your build log. It replaces the in-person interview: you will explain your game in writing, then finish. Phase 5 is due Tuesday 12/15 at midnight.','Usa esta página después de terminar las Fases 1 a 4 en tu registro de construcción. Reemplaza la entrevista en persona: vas a explicar tu juego por escrito y luego terminar. La Fase 5 se entrega el martes 15/12 a medianoche.')}</p>
+   <div class="how"><div><span class="n">1</span>${B('Explain your game in writing: seven short questions about YOUR game.','Explica tu juego por escrito: siete preguntas cortas sobre TU juego.')}</div><div><span class="n">2</span>${B('Write your reflection and AI-use statement.','Escribe tu reflexión y tu declaración de uso de IA.')}</div><div><span class="n">3</span>${B('Download your PDF and upload it to Canvas.','Descarga tu PDF y súbelo a Canvas.')}</div></div></section>
   <section class="card"><h2>${B('About you and your game','Sobre ti y tu juego')}</h2>
    ${S.imported?`<div class="fb">${B('Your earlier build log was found, and your work was copied here. Check it and fix anything that is different now.','Se encontró tu registro anterior y se copió tu trabajo aquí. Revísalo y cambia lo que sea distinto ahora.')}</div>`:''}
    <div class="fields"><label class="f">${B('Your name','Tu nombre')}<input type="text" data-p="name" maxlength="60" autocomplete="off" value="${esc(S.name)}"></label><label class="f">${B('Period','Periodo')}<input type="text" data-p="period" maxlength="10" autocomplete="off" value="${esc(S.period)}"></label></div>
    ${inp('game',B('Game name','Nombre del juego'),40)}
    ${sel('tool',B('Which tool did you build with?','¿Con qué herramienta construiste?'),TOOLS)}
    ${inp('link',S.tool==='canva'?B('The link to your game (starts with https://). If you already turned in your game link, paste it here again.','El enlace a tu juego (empieza con https://). Si ya entregaste tu enlace, pégalo aquí otra vez.'):B('Where does your game live? Say where it is saved or kept.','¿Dónde está tu juego? Di dónde está guardado.'),200)}
-   <div class="row" style="margin-top:18px"><button class="btn" data-act="goto" data-v="p4" ${len(S.name)<2?'disabled':''}>${B('Go to Part 4','Ir a la Parte 4')}</button><button class="btn ghost" data-act="goto" data-v="p5" ${len(S.name)<2?'disabled':''}>${B('Go to Part 5','Ir a la Parte 5')}</button></div>
-   <p class="muted" style="margin-top:12px">${B('You can do Part 4 and Part 5 in any order. Your work saves on this device, in this browser.','Puedes hacer la Parte 4 y la Parte 5 en cualquier orden. Tu trabajo se guarda en este dispositivo, en este navegador.')}</p></section>
+   <div class="row" style="margin-top:18px"><button class="btn" data-act="goto" data-v="p5" ${len(S.name)<2?'disabled':''}>${B('Go to Phase 5','Ir a la Fase 5')}</button></div>
+   <p class="muted" style="margin-top:12px">${B('Your work saves on this device, in this browser. Always open this page from the same link.','Tu trabajo se guarda en este dispositivo, en este navegador. Abre siempre esta página desde el mismo enlace.')}</p></section>
   <button class="reset" data-act="reset">${B('Start over (clears this device)','Empezar de nuevo (borra este dispositivo)','inline')}</button>`;}
-function entryList(kind,title,items,fields,addLabel){
-  return `<h3 style="font-size:19px">${title}</h3>${items.map((it,i)=>`<div class="entry"><button class="xbtn" data-act="rm" data-k="${kind}" data-i="${i}">${B('Remove','Quitar','inline')}</button><h4>#${i+1}</h4>${fields(it,i)}</div>`).join('')}<div class="row" style="margin-top:10px"><button class="btn alt" data-act="add" data-k="${kind}">${addLabel}</button></div>`;
-}
-function f(kind,i,key,label,val,h){return `<label class="f" style="margin-top:6px">${label}${h?`<textarea data-l="${kind}" data-i="${i}" data-f="${key}" style="min-height:${h}px">${esc(val)}</textarea>`:`<input type="text" data-l="${kind}" data-i="${i}" data-f="${key}" maxlength="160" autocomplete="off" value="${esc(val)}">`}</label>`;}
 const PUBHELP=()=>`<ol><li>${B('In your Code window, open the version that works (pick it in your chat if you need to).','En tu ventana de Code, abre la versión que funciona (elígela en tu chat si hace falta).')}</li><li>${B('Select Publish in the top-right corner of the Code window.','Elige Publish en la esquina superior derecha de la ventana de Code.')}</li><li>${B('Under Site address (URL), you can change your address. Select Settings, check the title, turn OFF Visible in search engines, and add a password if you want. Select Continue to publish.','En Site address (URL) puedes cambiar tu dirección. Elige Settings, revisa el título, DESACTIVA Visible in search engines y agrega una contraseña si quieres. Elige Continue to publish.')}</li><li>${B('Select Publish. Wait for the green Live badge, then use the copy icon to copy your link.','Elige Publish. Espera la etiqueta verde Live y usa el icono de copiar para copiar tu enlace.')}</li><li>${B('Open the link in a private (incognito) window and play it, to be sure it works for someone else.','Abre el enlace en una ventana privada (incógnito) y juégalo, para asegurarte de que funciona para otra persona.')}</li><li>${B('Share the link only with your three testers. Do not delete your Canva Code chat: deleting it takes your published game down for good.','Comparte el enlace solo con tus tres probadores. No borres tu chat de Canva Code: borrarlo elimina tu juego publicado para siempre.')}</li></ol>`;
-function viewP4(){return `${tabs()}
-  <section class="card" style="margin-top:12px"><h2>${B('Part 4: Playtest and polish','Parte 4: Jugar y pulir')}</h2><p class="lead">${B('Publish your game, then let three different people play it. Watch without helping. Write down what happened and what confused them, then change something because of it.','Publica tu juego y luego deja que tres personas distintas lo jueguen. Observa sin ayudar. Anota qué pasó y qué los confundió, y luego cambia algo por eso.')}</p>
-   ${S.tool==='canva'?help(B('How to publish and share your game for playtesting','Cómo publicar y compartir tu juego para probarlo'),PUBHELP(),!isLink(S.link)):''}
-   ${inp('link',S.tool==='canva'?B('Your published link (starts with https://)','Tu enlace publicado (empieza con https://)'):B('Where does your game live?','¿Dónde está tu juego?'),200)}
-   ${S.tool==='canva'?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-p="tested" ${S.tested?'checked':''} style="width:22px;height:22px"> ${B('I tested this link in a private window and it works.','Probé este enlace en una ventana privada y funciona.','inline')}</label>`:''}</section>
-  <section class="card">${entryList('plays',B('Your playtests (3 or more)','Tus pruebas de juego (3 o más)'),S.plays,(p,i)=>`${f('plays',i,'who',B('Who played? (first name or initials)','¿Quién jugó? (nombre o iniciales)'),p.who)}${f('plays',i,'happened',B('What happened while they played?','¿Qué pasó mientras jugaban?'),p.happened,60)}${f('plays',i,'confused',B('What confused them?','¿Qué los confundió?'),p.confused)}${f('plays',i,'change',B('One change you made because of it','Un cambio que hiciste por eso'),p.change)}`,B('Add a playtest','Agregar una prueba de juego'))}</section>
-  <section class="card"><h3 style="font-size:19px">${B('Make it yours','Hazlo tuyo')}</h3>
-   ${ta('polish.changed',B('What did you change to make this game yours? Think theme, look, sound, story, names, or extra rules.','¿Qué cambiaste para que este juego sea tuyo? Piensa en tema, aspecto, sonido, historia, nombres o reglas extra.'),90)}
-   ${ta('polish.readme',B('How to play, in your own words, in 5 to 8 sentences. A new player should be able to start from this.','Cómo se juega, con tus palabras, en 5 a 8 oraciones. Un jugador nuevo debe poder empezar con esto.'),140)}</section>
-  <section class="card" id="todo">${todoBox('p4')}</section>${dlCard('p4')}
-  <div class="row" style="margin-top:12px"><button class="btn" data-act="goto" data-v="p5">${B('Go to Part 5','Ir a la Parte 5')}</button></div>`;}
 function viewP5(){const cv=S.tool==='canva'; return `${tabs()}
-  <section class="card" style="margin-top:12px"><h2>${B('Part 5: Defend and finish','Parte 5: Defender y terminar')}</h2><p class="lead">${B('Your walk-through is a short conversation where you explain your game in your own words. These notes are for preparing, not for reading aloud. Your teacher may also ask you to change a rule and tell what would happen.','Tu presentación es una conversación corta donde explicas tu juego con tus palabras. Estas notas son para prepararte, no para leerlas en voz alta. Tu maestro también puede pedirte que cambies una regla y digas qué pasaría.')}</p>
-   ${cv?`<div class="fb">${B('Be ready to show your Canva Code chat during the walk-through. Only you can see it, so it is your proof of how you built the game.','Prepárate para mostrar tu chat de Canva Code durante la presentación. Solo tú puedes verlo, así que es tu prueba de cómo construiste el juego.')}</div>`:''}</section>
-  <section class="card"><h3 style="font-size:19px">${B('How will you do your walk-through?','¿Cómo harás tu presentación?')}</h3>
-   <p class="muted" style="margin:0">${B('This does not change your grade and you can change it later. If you are away or the in-person plan falls through, ask your teacher for the Remote Walk-Through Guide.','Esto no cambia tu calificación y lo puedes cambiar después. Si estás fuera o el plan en persona no se puede, pídele a tu maestro la Guía de presentación oral a distancia.')}</p>
-   ${sel('wt',B('My plan','Mi plan'),WTOPTS)}</section>
-  <section class="card"><h3 style="font-size:19px">${B('Walk-through notes','Notas para la presentación')}</h3>${PREP.map(p=>ta('prep.'+p[0],B(esc(p[1]),esc(p[2])),90)).join('')}</section>
+  <section class="card" style="margin-top:12px"><h2>${B('Phase 5: Explain your game and finish','Fase 5: Explica tu juego y termina')}</h2><p class="lead">${B('This takes the place of the in-person interview. Explain your game in your own words. Short and specific is better than long and fancy. Plan about 30 to 40 minutes.','Esto reemplaza la entrevista en persona. Explica tu juego con tus propias palabras. Corto y específico es mejor que largo y elegante. Calcula unos 30 a 40 minutos.')}</p>
+   <div class="fb">${B('Your teacher may ask a few students a short follow-up question about their answers. Write each answer as if you will have to explain it out loud.','Tu maestro puede hacerles a algunos estudiantes una pregunta corta de seguimiento sobre sus respuestas. Escribe cada respuesta como si tuvieras que explicarla en voz alta.')}</div>
+   ${cv?`<div class="fb">${B('Keep your Canva Code chat. Only you can see it, so it is your proof of how you built the game.','Guarda tu chat de Canva Code. Solo tú puedes verlo, así que es tu prueba de cómo construiste el juego.')}</div>`:''}</section>
+  <section class="card"><h3 style="font-size:19px">${B('Explain your game','Explica tu juego')}</h3>${PREP.map(p=>ta('prep.'+p[0],B(esc(p[0].toUpperCase()+'. '+p[1]),esc(p[0].toUpperCase()+'. '+p[2])),p[3]>=60?120:90)).join('')}</section>
   <section class="card"><h3 style="font-size:19px">${B('Finish','Terminar')}</h3>
    ${inp('link',cv?B('The link to your finished game (starts with https://)','El enlace a tu juego terminado (empieza con https://)'):B('Where does your finished game live?','¿Dónde está tu juego terminado?'),200)}
    ${cv?`<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-p="chat" ${S.chat?'checked':''} style="width:22px;height:22px"> ${B('My Canva Code chat is still saved. I did not delete it.','Mi chat de Canva Code sigue guardado. No lo borré.','inline')}</label>`:''}
    ${ta('fin.reflect',B('Reflection: What are you proudest of? What would you change with more time?','Reflexión: ¿De qué estás más orgulloso? ¿Qué cambiarías con más tiempo?'),100)}
    ${ta('fin.aiuse',B('AI-use statement: Which parts did the AI make, which parts did you write or change, and how did you check its work?','Declaración de uso de IA: ¿Qué partes hizo la IA, qué partes escribiste o cambiaste tú y cómo revisaste su trabajo?'),100)}
-   <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-p="fin.honest" ${S.fin.honest?'checked':''} style="width:22px;height:22px"> ${B('I can explain every part of my game and my work here is my own.','Puedo explicar cada parte de mi juego y mi trabajo aquí es mío.','inline')}</label></section>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" data-p="fin.honest" ${S.fin.honest?'checked':''} style="width:22px;height:22px"> ${B('I can explain every part of my game and my answers here are my own work.','Puedo explicar cada parte de mi juego y mis respuestas aquí son trabajo mío.','inline')}</label></section>
   <section class="card"><h3 style="font-size:19px">${B('Where did your idea come from? (optional, for bonus points)','¿De dónde vino tu idea? (opcional, para puntos extra)')}</h3>
-   <p class="muted" style="margin:0">${B('If you already answered this in your earlier build log, you can skip it.','Si ya respondiste esto en tu registro anterior, puedes saltarlo.')}</p>
+   <p class="muted" style="margin:0">${B('If you already answered this in your build log, you can skip it.','Si ya respondiste esto en tu registro, puedes saltarlo.')}</p>
    ${sel('src',B('My idea','Mi idea'),SRC)}${S.src==='own'||S.src==='adapted'?ta('diff',S.src==='own'?B('What makes your idea different from the examples?','¿Qué hace distinta tu idea de los ejemplos?'):B('Name at least 3 important things you changed from the example','Nombra al menos 3 cosas importantes que cambiaste del ejemplo'),70):''}</section>
   <section class="card" id="todo">${todoBox('p5')}</section>${dlCard('p5')}`;}
 function viewHelp(){return `${tabs()}
@@ -350,17 +333,11 @@ function viewHelp(){return `${tabs()}
    ${help(B('Safety and privacy','Seguridad y privacidad'),`<ul><li>${B('Never type your full name, address, phone number, passwords, or anyone else\'s personal information into a prompt.','Nunca escribas tu nombre completo, dirección, teléfono, contraseñas ni información personal de otra persona en una instrucción.')}</li><li>${B('Publish with search engine visibility OFF, and share the link only with your testers and your teacher.','Publica con la visibilidad en buscadores DESACTIVADA y comparte el enlace solo con tus probadores y tu maestro.')}</li><li>${B('Only you can see your Canva Code chat. Do not delete it.','Solo tú puedes ver tu chat de Canva Code. No lo borres.')}</li></ul>`,false)}
    ${help(B('My work disappeared','Mi trabajo desapareció'),`<p>${B('Your work saves in this browser on this device. If you open this page from a different link, a different browser, or a different computer, it will look empty. Go back to the link you used before. If you cannot, tell your teacher: you can type your answers again, or send them to your teacher in another way.','Tu trabajo se guarda en este navegador, en este dispositivo. Si abres esta página desde otro enlace, otro navegador u otra computadora, se verá vacía. Vuelve al enlace que usabas antes. Si no puedes, avísale a tu maestro: puedes escribir tus respuestas otra vez o enviárselas de otra manera.')}</p>`,false)}</section>`;}
 const nm=()=>S.name.trim();
-function PDFNAME(w){return 'U4_GameFinish_'+({p4:'Checkpoint2',p5:'Final'}[w])+'_'+PDFLIB.fold(S.name)+'.pdf';}
+function PDFNAME(w){return 'U4_GameFinish_Phase5_'+PDFLIB.fold(S.name)+'.pdf';}
 function sectionsFor(w){
   const L=[]; L.push(['Game','Juego',[['Game / Juego',S.game],['Tool / Herramienta',TB[S.tool]?TB[S.tool][1]+' / '+TB[S.tool][2]:'—'],['Link or place / Enlace o lugar',S.link]]]);
-  if(w==='p4'){
-    L.push(['Playtests','Pruebas de juego',[...(S.tool==='canva'?[['Tested in a private window / Probado en ventana privada',S.tested?'yes / sí':'no']]:[]),...S.plays.map((q,i)=>['#'+(i+1)+' '+q.who,'What happened / Qué pasó: '+q.happened+'\nConfused them / Los confundió: '+q.confused+'\nChange made / Cambio hecho: '+q.change])]]);
-    L.push(['Make it yours','Hazlo tuyo',[['What I changed / Qué cambié',S.polish.changed],['How to play / Cómo se juega',S.polish.readme]]]);
-  } else {
-    L.push(['Walk-through plan','Plan de la presentación',[['How I will do it / Cómo lo haré',WB[S.wt]?WB[S.wt][1]+' / '+WB[S.wt][2]:'not chosen / sin elegir']]]);
-    L.push(['Walk-through notes','Notas para la presentación',PREP.map(q=>[q[0].toUpperCase()+'. '+q[1],S.prep[q[0]]])]);
-    L.push(['Finish','Terminar',[...(S.tool==='canva'?[['Canva Code chat still saved / Chat de Canva Code guardado',S.chat?'yes / sí':'no']]:[]),['Reflection / Reflexión',S.fin.reflect],['AI-use statement / Declaración de uso de IA',S.fin.aiuse],['Honesty / Honestidad',S.fin.honest?'I can explain every part of my game and my work here is my own. / Puedo explicar cada parte de mi juego y mi trabajo aquí es mío.':'—'],...(S.src?[['Idea source / Origen de la idea',SRCB[S.src][1]+' / '+SRCB[S.src][2]+(S.diff.trim()?'\n'+S.diff.trim():'')]]:[])]]);
-  }
+  L.push(['Explain your game (written interview)','Explica tu juego (entrevista escrita)',PREP.map(q=>[q[0].toUpperCase()+'. '+q[1],S.prep[q[0]]])]);
+  L.push(['Finish','Terminar',[...(S.tool==='canva'?[['Canva Code chat still saved / Chat de Canva Code guardado',S.chat?'yes / sí':'no']]:[]),['Reflection / Reflexión',S.fin.reflect],['AI-use statement / Declaración de uso de IA',S.fin.aiuse],['Honesty / Honestidad',S.fin.honest?'I can explain every part of my game and my answers here are my own work. / Puedo explicar cada parte de mi juego y mis respuestas aquí son trabajo mío.':'—'],...(S.src?[['Idea source / Origen de la idea',SRCB[S.src][1]+' / '+SRCB[S.src][2]+(S.diff.trim()?'\n'+S.diff.trim():'')]]:[])]]);
   return L;
 }
 function buildPDF(w){const d=PDFLIB.doc(), ttl=TITLE[w]; d.title('Game Finish: '+ttl[0],'Unit 4 · '+ttl[1]);
@@ -376,26 +353,23 @@ function render(keep){
   document.body.setAttribute('data-lang',S.lang); document.documentElement.lang=S.lang;
   document.querySelectorAll('.langtog button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
   const y=window.scrollY; const open=[...document.querySelectorAll('details.help')].map(x=>x.open);
-  $('#app').innerHTML={start:viewStart,p4:viewP4,p5:viewP5,help:viewHelp}[S.view](); save();
+  $('#app').innerHTML={start:viewStart,p5:viewP5,help:viewHelp}[S.view](); save();
   if(keep){ document.querySelectorAll('details.help').forEach((x,i)=>{ if(open[i]!==undefined) x.open=open[i]; }); window.scrollTo(0,y); } }
 function go(v){S.view=v; render(); window.scrollTo(0,0);}
 let lastDone={};
 function afterEdit(){ const k=S.view; if(!NEEDS[k]){ save(); return; } const t=$('#todo'); if(t) t.innerHTML=todoBox(k); const nd=done(k);
   if(lastDone[k]!==nd){ lastDone[k]=nd; const ae=document.activeElement, pos=ae&&ae.selectionStart; let sl=null; if(ae){ if(ae.dataset.p) sl=`[data-p="${ae.dataset.p}"]`; else if(ae.dataset.l) sl=`[data-l="${ae.dataset.l}"][data-i="${ae.dataset.i}"][data-f="${ae.dataset.f}"]`; } render(true); if(sl){ const el=document.querySelector(sl); if(el){ el.focus(); try{ if(pos!=null) el.setSelectionRange(pos,pos);}catch(x){} } } } save(); }
 document.addEventListener('input',e=>{const t=e.target;
-  if(t.dataset&&t.dataset.p){ setp(t.dataset.p,t.type==='checkbox'?t.checked:t.value); if(S.view==='start'){ save(); const bs=document.querySelectorAll('[data-act="goto"][data-v^="p"]'); bs.forEach(b=>b.disabled=len(S.name)<2); return;} afterEdit(); return; }
+  if(t.dataset&&t.dataset.p){ setp(t.dataset.p,t.type==='checkbox'?t.checked:t.value); if(S.view==='start'){ save(); const bs=document.querySelectorAll('[data-act="goto"][data-v="p5"]'); bs.forEach(b=>b.disabled=len(S.name)<2); return;} afterEdit(); return; }
   if(t.dataset&&t.dataset.l){ const L=S[t.dataset.l][+t.dataset.i]; if(L) L[t.dataset.f]=t.value; afterEdit(); } });
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset&&t.dataset.p&&(t.tagName==='SELECT'||t.type==='checkbox')){ const rr=(t.dataset.p==='tool'||t.dataset.p==='src'); setp(t.dataset.p,t.type==='checkbox'?t.checked:t.value); if(rr) render(true); afterEdit(); } });
-const BLANK={plays:()=>({who:'',happened:'',confused:'',change:''})};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]'); if(!t||t.disabled) return; const a=t.dataset.act;
   if(a==='lang'){S.lang=t.dataset.l; render(true);} else if(a==='goto') go(t.dataset.v);
-  else if(a==='add'){ S[t.dataset.k].push(BLANK[t.dataset.k]()); render(true); }
-  else if(a==='rm'){ S[t.dataset.k].splice(+t.dataset.i,1); render(true); }
   else if(a==='pdf') doPDF(t.dataset.w);
   else if(a==='reset'){ if(confirm('Start over? This clears your work on this device. / ¿Empezar de nuevo? Esto borra tu trabajo en este dispositivo.')){try{localStorage.removeItem(KEY);}catch(x){} S=fresh(); render();} } });
-S=load(); importOld(); if(!['start','p4','p5','help'].includes(S.view)) S.view='start';
-['p4','p5'].forEach(k=>lastDone[k]=done(k)); render();
+S=load(); importOld(); if(!['start','p5','help'].includes(S.view)) S.view='start';
+['p5'].forEach(k=>lastDone[k]=done(k)); render();
 window.__S=()=>S;
 
 })();
